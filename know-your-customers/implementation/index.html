@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1a73e8">
+    <title>Know Your Customers</title>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --primary-light: #e8f0fe;
+            --background: #f8f9fa;
+            --surface: #ffffff;
+            --text-primary: #202124;
+            --text-secondary: #5f6368;
+            --border: #dadce0;
+            --success: #34a853;
+            --warning: #fbbc04;
+            --error: #ea4335;
+            --touch-target: 44px;
+            --spacing-xs: 8px;
+            --spacing-sm: 12px;
+            --spacing-md: 16px;
+            --spacing-lg: 24px;
+            --spacing-xl: 32px;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+            --shadow-lg: 0 3px 6px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--background);
+            color: var(--text-primary);
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        #app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* View Transitions */
+        .view-transition {
+            animation: fadeSlideIn 0.3s ease-out;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeSlideOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Header */
+        #app-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--primary);
+            color: white;
+            padding: var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        #app-header h1 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: var(--spacing-xs);
+            flex-wrap: wrap;
+        }
+
+        .header-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            min-height: var(--touch-target);
+            min-width: var(--touch-target);
+            transition: background 0.2s;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .header-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .header-btn:active {
+            background: rgba(255,255,255,0.4);
+        }
+
+        /* Main Content */
+        #main-content {
+            flex: 1;
+            padding: var(--spacing-md);
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Pull to Refresh */
+        #pull-indicator {
+            position: fixed;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-100%);
+            background: var(--surface);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            z-index: 99;
+            transition: transform 0.3s;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        #pull-indicator.visible {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        #pull-indicator.refreshing .pull-arrow {
+            animation: spin 1s linear infinite;
+        }
+
+        .pull-arrow {
+            font-size: 1.25rem;
+            transition: transform 0.3s;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Filter Section */
+        #filter-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        #search-input {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            padding-right: var(--touch-target);
+            font-size: 1rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            min-height: var(--touch-target);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        #search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+        }
+
+        #search-clear {
+            position: absolute;
+            right: var(--spacing-xs);
+            background: none;
+            border: none;
+            width: var(--touch-target);
+            height: var(--touch-target);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        #search-clear:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        #search-clear.hidden {
+            display: none;
+        }
+
+        .filter-row {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-select, .filter-input {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            font-size: 0.875rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--surface);
+            min-height: var(--touch-target);
+            cursor: pointer;
+        }
+
+        .filter-select:focus, .filter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .filter-input {
+            width: 140px;
+        }
+
+        .filter-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-right: -4px;
+        }
+
+        /* Customer List */
+        #customer-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+
+        /* Skeleton Loading */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-md);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        .skeleton-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-md);
+            box-shadow: var(--shadow);
+            width: 100%;
+        }
+
+        .skeleton-title {
+            height: 20px;
+            width: 70%;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .skeleton-badge {
+            height: 20px;
+            width: 60px;
+        }
+
+        .skeleton-text {
+            height: 16px;
+            width: 40%;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .skeleton-metrics {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+
+        .skeleton-metric {
+            height: 40px;
+            width: 60px;
+        }
+
+        /* Customer Card */
+        .customer-card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-md);
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            min-height: var(--touch-target);
+            position: relative;
+        }
+
+        .customer-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .customer-card:active {
+            transform: translateY(0);
+        }
+
+        .customer-card.selected {
+            border: 2px solid var(--primary);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .card-header-left {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 4px;
+            color: var(--text-secondary);
+            transition: color 0.2s, transform 0.2s;
+            min-width: var(--touch-target);
+            min-height: var(--touch-target);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -8px;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .favorite-btn.active {
+            color: var(--warning);
+        }
+
+        .customer-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-primary);
+        }
+
+        .customer-id {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .industry-badge {
+            background: var(--primary);
+            color: white;
+            padding: 2px var(--spacing-xs);
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .card-metrics {
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .metric-item {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 70px;
+        }
+
+        .metric-value {
+            font-weight: 600;
+            font-size: 1.125rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Progress Bars */
+        .progress-bar {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 2px;
+            transition: width 0.5s ease-out;
+        }
+
+        .progress-fill.pages { background: var(--primary); }
+        .progress-fill.assets { background: var(--success); }
+        .progress-fill.fragments { background: var(--warning); }
+
+        /* Sparkline */
+        .sparkline-container {
+            margin-top: var(--spacing-sm);
+            height: 30px;
+            width: 100%;
+        }
+
+        .sparkline {
+            width: 100%;
+            height: 100%;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: var(--spacing-xl);
+            color: var(--text-secondary);
+            width: 100%;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+            padding: var(--spacing-md);
+        }
+
+        .pagination-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            min-height: var(--touch-target);
+            min-width: var(--touch-target);
+            transition: all 0.2s;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-info {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        /* Detail View */
+        #customer-detail {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-md);
+            box-shadow: var(--shadow);
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            width: var(--touch-target);
+            height: var(--touch-target);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 1.5rem;
+            border-radius: 50%;
+            transition: background 0.2s;
+            flex-shrink: 0;
+        }
+
+        .back-btn:hover {
+            background: rgba(26, 115, 232, 0.1);
+        }
+
+        .detail-title {
+            flex: 1;
+        }
+
+        .detail-title h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .detail-title .industry-badge {
+            margin-top: var(--spacing-xs);
+            display: inline-block;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: var(--spacing-xs);
+        }
+
+        .action-btn {
+            background: var(--background);
+            border: 1px solid var(--border);
+            width: var(--touch-target);
+            height: var(--touch-target);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: var(--radius-md);
+            transition: all 0.2s;
+            font-size: 1.25rem;
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .action-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Metrics Grid with Growth */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .metric-card {
+            background: var(--background);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            text-align: center;
+        }
+
+        .metric-card .metric-value {
+            font-size: 1.5rem;
+            justify-content: center;
+        }
+
+        .growth-indicator {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 2px 6px;
+            border-radius: var(--radius-sm);
+            margin-left: 4px;
+        }
+
+        .growth-indicator.positive {
+            background: rgba(52, 168, 83, 0.1);
+            color: var(--success);
+        }
+
+        .growth-indicator.negative {
+            background: rgba(234, 67, 53, 0.1);
+            color: var(--error);
+        }
+
+        /* Industry Comparison */
+        .industry-comparison {
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .industry-comparison h4 {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .comparison-bars {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .comparison-bar-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .comparison-bar-label {
+            font-size: 0.75rem;
+            width: 70px;
+            color: var(--text-secondary);
+        }
+
+        .comparison-bar-track {
+            flex: 1;
+            height: 8px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .comparison-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease-out;
+        }
+
+        .comparison-bar-fill.customer {
+            background: var(--primary);
+        }
+
+        .comparison-bar-avg {
+            position: absolute;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--text-primary);
+        }
+
+        .comparison-bar-value {
+            font-size: 0.75rem;
+            font-weight: 600;
+            width: 50px;
+            text-align: right;
+        }
+
+        /* Expandable Sections */
+        .expandable-section {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: var(--spacing-md);
+            overflow: hidden;
+        }
+
+        .expandable-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md);
+            background: var(--background);
+            cursor: pointer;
+            min-height: var(--touch-target);
+            transition: background 0.2s;
+        }
+
+        .expandable-header:hover {
+            background: var(--border);
+        }
+
+        .expandable-header h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .expand-icon {
+            transition: transform 0.3s;
+        }
+
+        .expandable-section.open .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .expandable-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .expandable-section.open .expandable-content {
+            max-height: 500px;
+        }
+
+        .expandable-inner {
+            padding: var(--spacing-md);
+        }
+
+        .breakdown-list {
+            list-style: none;
+        }
+
+        .breakdown-item {
+            display: flex;
+            justify-content: space-between;
+            padding: var(--spacing-xs) 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .breakdown-item:last-child {
+            border-bottom: none;
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .chart-btn {
+            background: var(--background);
+            border: 1px solid var(--border);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            cursor: pointer;
+            min-height: var(--touch-target);
+            transition: all 0.2s;
+        }
+
+        .chart-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .chart-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: var(--spacing-md);
+        }
+
+        .last-updated {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: var(--spacing-md);
+        }
+
+        /* Comparison View */
+        #comparison-view {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-md);
+            box-shadow: var(--shadow);
+        }
+
+        .comparison-header {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .comparison-header h2 {
+            flex: 1;
+            font-size: 1.25rem;
+        }
+
+        .comparison-controls {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        .toggle-btn {
+            background: var(--background);
+            border: 1px solid var(--border);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-md);
+            font-size: 0.875rem;
+            cursor: pointer;
+            min-height: var(--touch-target);
+            transition: all 0.2s;
+        }
+
+        .toggle-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .toggle-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Customer Selection for Comparison */
+        .customer-select-section {
+            margin-bottom: var(--spacing-lg);
+            padding: var(--spacing-md);
+            background: var(--background);
+            border-radius: var(--radius-md);
+        }
+
+        .customer-select-section h4 {
+            font-size: 0.875rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .customer-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--spacing-xs);
+        }
+
+        .customer-chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-lg);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            min-height: 32px;
+            display: flex;
+            align-items: center;
+        }
+
+        .customer-chip:hover {
+            border-color: var(--primary);
+        }
+
+        .customer-chip.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .stat-card {
+            background: var(--background);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            text-align: center;
+        }
+
+        .stat-card .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .stat-card .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        .chart-section {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .chart-section h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-primary);
+        }
+
+        .comparison-chart-container {
+            position: relative;
+            height: 250px;
+        }
+
+        /* Heatmap */
+        .heatmap-container {
+            overflow-x: auto;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .heatmap {
+            display: grid;
+            gap: 2px;
+            min-width: 100%;
+        }
+
+        .heatmap-row {
+            display: flex;
+            gap: 2px;
+        }
+
+        .heatmap-label {
+            font-size: 0.7rem;
+            padding: 4px;
+            width: 100px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+        }
+
+        .heatmap-cell {
+            width: 60px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 500;
+            border-radius: 2px;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .heatmap-header {
+            font-size: 0.7rem;
+            padding: 4px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: var(--spacing-lg);
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--text-primary);
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        #toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive */
+        @media (min-width: 600px) {
+            .customer-card {
+                width: calc(50% - var(--spacing-md) / 2);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .skeleton-card {
+                width: calc(50% - var(--spacing-md) / 2);
+            }
+        }
+
+        @media (min-width: 900px) {
+            .customer-card {
+                width: calc(33.333% - var(--spacing-md) * 2 / 3);
+            }
+
+            .chart-container,
+            .comparison-chart-container {
+                height: 350px;
+            }
+
+            .skeleton-card {
+                width: calc(33.333% - var(--spacing-md) * 2 / 3);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <header id="app-header">
+            <h1>Know Your Customers</h1>
+            <div class="header-actions">
+                <button class="header-btn" onclick="exportToCSV()">Export CSV</button>
+                <button class="header-btn" onclick="showComparisonView()">Compare</button>
+            </div>
+        </header>
+        <div id="pull-indicator">
+            <span class="pull-arrow">↻</span>
+            <span class="pull-text">Pull to refresh</span>
+        </div>
+        <main id="main-content">
+            <section id="filter-section">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search by name, ID, or industry..." aria-label="Search customers">
+                    <button id="search-clear" class="hidden" onclick="clearSearch()" aria-label="Clear search">×</button>
+                </div>
+                <div class="filter-row">
+                    <span class="filter-label">Sort:</span>
+                    <select id="sort-select" class="filter-select" onchange="applyFilters()">
+                        <option value="name-asc">Name (A-Z)</option>
+                        <option value="name-desc">Name (Z-A)</option>
+                        <option value="pages-desc">Pages (High-Low)</option>
+                        <option value="assets-desc">Assets (High-Low)</option>
+                        <option value="total-desc">Total Content (High-Low)</option>
+                        <option value="updated-desc">Recently Updated</option>
+                        <option value="updated-asc">Oldest Updated</option>
+                    </select>
+                    <span class="filter-label">Industry:</span>
+                    <select id="industry-filter" class="filter-select" onchange="applyFilters()">
+                        <option value="">All Industries</option>
+                    </select>
+                    <span class="filter-label">From:</span>
+                    <input type="date" id="date-from" class="filter-input" onchange="applyFilters()">
+                    <span class="filter-label">To:</span>
+                    <input type="date" id="date-to" class="filter-input" onchange="applyFilters()">
+                </div>
+            </section>
+            <section id="customer-list"></section>
+            <div id="pagination" class="pagination hidden"></div>
+            <section id="customer-detail" class="hidden"></section>
+            <section id="comparison-view" class="hidden"></section>
+        </main>
+    </div>
+    <div id="toast"></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script>
+        // Generate historical data for sparklines and time series
+        function generateHistoricalData(baseValue, months = 6) {
+            const data = [];
+            let value = baseValue * 0.7;
+            for (let i = 0; i < months; i++) {
+                value = Math.max(0, value + (Math.random() - 0.3) * baseValue * 0.15);
+                data.push(Math.round(value));
+            }
+            data.push(baseValue);
+            return data;
+        }
+
+        // Mock Data with historical data
+        const CUSTOMERS = [
+            { customerId: "CUST-001", customerName: "Acme Corporation", industry: "Retail", totalPages: 1250, totalAssets: 8450, contentFragments: 320, lastUpdated: "2025-12-15T10:30:00Z" },
+            { customerId: "CUST-002", customerName: "MediCare Health Systems", industry: "Healthcare", totalPages: 890, totalAssets: 3200, contentFragments: 145, lastUpdated: "2025-12-14T14:22:00Z" },
+            { customerId: "CUST-003", customerName: "Global Finance Group", industry: "Finance", totalPages: 2100, totalAssets: 12000, contentFragments: 580, lastUpdated: "2025-12-16T09:15:00Z" },
+            { customerId: "CUST-004", customerName: "TechStart Innovations", industry: "Technology", totalPages: 450, totalAssets: 2100, contentFragments: 95, lastUpdated: "2025-12-13T16:45:00Z" },
+            { customerId: "CUST-005", customerName: "EduLearn Academy", industry: "Education", totalPages: 780, totalAssets: 5600, contentFragments: 210, lastUpdated: "2025-12-15T11:00:00Z" },
+            { customerId: "CUST-006", customerName: "GreenEnergy Solutions", industry: "Energy", totalPages: 320, totalAssets: 1800, contentFragments: 75, lastUpdated: "2025-12-12T08:30:00Z" },
+            { customerId: "CUST-007", customerName: "FoodFresh Markets", industry: "Retail", totalPages: 560, totalAssets: 4200, contentFragments: 180, lastUpdated: "2025-12-14T13:20:00Z" },
+            { customerId: "CUST-008", customerName: "AutoDrive Motors", industry: "Automotive", totalPages: 1100, totalAssets: 7800, contentFragments: 290, lastUpdated: "2025-12-16T07:45:00Z" },
+            { customerId: "CUST-009", customerName: "CloudScale Technologies", industry: "Technology", totalPages: 1800, totalAssets: 9500, contentFragments: 420, lastUpdated: "2025-12-15T15:30:00Z" },
+            { customerId: "CUST-010", customerName: "Premier Insurance Co", industry: "Finance", totalPages: 670, totalAssets: 2900, contentFragments: 130, lastUpdated: "2025-12-13T10:15:00Z" }
+        ].map(c => ({
+            ...c,
+            history: {
+                pages: generateHistoricalData(c.totalPages),
+                assets: generateHistoricalData(c.totalAssets),
+                fragments: generateHistoricalData(c.contentFragments)
+            },
+            growth: {
+                pages: Math.round((Math.random() - 0.3) * 30),
+                assets: Math.round((Math.random() - 0.3) * 25),
+                fragments: Math.round((Math.random() - 0.3) * 20)
+            }
+        }));
+
+        // Application State
+        const state = {
+            customers: [...CUSTOMERS],
+            filteredCustomers: [...CUSTOMERS],
+            selectedCustomer: null,
+            currentView: 'list',
+            currentChart: null,
+            charts: [],
+            chartType: 'bar',
+            favorites: JSON.parse(localStorage.getItem('kyc-favorites') || '[]'),
+            currentPage: 1,
+            itemsPerPage: 6,
+            sortBy: 'name-asc',
+            industryFilter: '',
+            dateFrom: '',
+            dateTo: '',
+            searchQuery: '',
+            selectedForComparison: [],
+            showPercentages: false
+        };
+
+        // DOM Elements
+        const searchInput = document.getElementById('search-input');
+        const searchClear = document.getElementById('search-clear');
+        const customerList = document.getElementById('customer-list');
+        const customerDetail = document.getElementById('customer-detail');
+        const comparisonView = document.getElementById('comparison-view');
+        const filterSection = document.getElementById('filter-section');
+        const pagination = document.getElementById('pagination');
+        const pullIndicator = document.getElementById('pull-indicator');
+        const toast = document.getElementById('toast');
+        const sortSelect = document.getElementById('sort-select');
+        const industryFilter = document.getElementById('industry-filter');
+        const dateFrom = document.getElementById('date-from');
+        const dateTo = document.getElementById('date-to');
+
+        // Initialize industry filter options
+        function initIndustryFilter() {
+            const industries = [...new Set(CUSTOMERS.map(c => c.industry))].sort();
+            industryFilter.innerHTML = '<option value="">All Industries</option>' +
+                industries.map(i => `<option value="${i}">${i}</option>`).join('');
+        }
+
+        // Utility Functions
+        function formatNumber(num) {
+            return num.toLocaleString('en-US');
+        }
+
+        function formatDate(isoString) {
+            const date = new Date(isoString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('visible');
+            setTimeout(() => toast.classList.remove('visible'), 3000);
+        }
+
+        function debounce(fn, delay) {
+            let timeout;
+            return function(...args) {
+                clearTimeout(timeout);
+                timeout = setTimeout(() => fn.apply(this, args), delay);
+            };
+        }
+
+        // Favorites
+        function toggleFavorite(customerId, event) {
+            event.stopPropagation();
+            const index = state.favorites.indexOf(customerId);
+            if (index > -1) {
+                state.favorites.splice(index, 1);
+                showToast('Removed from favorites');
+            } else {
+                state.favorites.push(customerId);
+                showToast('Added to favorites');
+            }
+            localStorage.setItem('kyc-favorites', JSON.stringify(state.favorites));
+            renderCustomerList(getPaginatedCustomers());
+        }
+
+        function isFavorite(customerId) {
+            return state.favorites.includes(customerId);
+        }
+
+        // CSV Export
+        function exportToCSV() {
+            const headers = ['Customer ID', 'Customer Name', 'Industry', 'Total Pages', 'Total Assets', 'Content Fragments', 'Last Updated'];
+            const rows = state.filteredCustomers.map(c => [
+                c.customerId,
+                `"${c.customerName}"`,
+                c.industry,
+                c.totalPages,
+                c.totalAssets,
+                c.contentFragments,
+                c.lastUpdated
+            ]);
+            const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'customers-export.csv';
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('CSV exported successfully');
+        }
+
+        // Filtering and Sorting
+        function applyFilters() {
+            state.sortBy = sortSelect.value;
+            state.industryFilter = industryFilter.value;
+            state.dateFrom = dateFrom.value;
+            state.dateTo = dateTo.value;
+            state.currentPage = 1;
+
+            let filtered = [...state.customers];
+
+            // Search filter
+            if (state.searchQuery) {
+                const q = state.searchQuery.toLowerCase();
+                filtered = filtered.filter(c =>
+                    c.customerName.toLowerCase().includes(q) ||
+                    c.customerId.toLowerCase().includes(q) ||
+                    c.industry.toLowerCase().includes(q)
+                );
+            }
+
+            // Industry filter
+            if (state.industryFilter) {
+                filtered = filtered.filter(c => c.industry === state.industryFilter);
+            }
+
+            // Date range filter
+            if (state.dateFrom) {
+                const from = new Date(state.dateFrom);
+                filtered = filtered.filter(c => new Date(c.lastUpdated) >= from);
+            }
+            if (state.dateTo) {
+                const to = new Date(state.dateTo);
+                to.setHours(23, 59, 59);
+                filtered = filtered.filter(c => new Date(c.lastUpdated) <= to);
+            }
+
+            // Sorting
+            const [sortField, sortDir] = state.sortBy.split('-');
+            filtered.sort((a, b) => {
+                let comparison = 0;
+                switch (sortField) {
+                    case 'name':
+                        comparison = a.customerName.localeCompare(b.customerName);
+                        break;
+                    case 'pages':
+                        comparison = a.totalPages - b.totalPages;
+                        break;
+                    case 'assets':
+                        comparison = a.totalAssets - b.totalAssets;
+                        break;
+                    case 'total':
+                        comparison = (a.totalPages + a.totalAssets + a.contentFragments) -
+                                   (b.totalPages + b.totalAssets + b.contentFragments);
+                        break;
+                    case 'updated':
+                        comparison = new Date(a.lastUpdated) - new Date(b.lastUpdated);
+                        break;
+                }
+                return sortDir === 'desc' ? -comparison : comparison;
+            });
+
+            state.filteredCustomers = filtered;
+            renderCustomerList(getPaginatedCustomers());
+            renderPagination();
+        }
+
+        function clearSearch() {
+            searchInput.value = '';
+            searchClear.classList.add('hidden');
+            state.searchQuery = '';
+            applyFilters();
+        }
+
+        // Pagination
+        function getPaginatedCustomers() {
+            const start = (state.currentPage - 1) * state.itemsPerPage;
+            return state.filteredCustomers.slice(start, start + state.itemsPerPage);
+        }
+
+        function getTotalPages() {
+            return Math.ceil(state.filteredCustomers.length / state.itemsPerPage);
+        }
+
+        function goToPage(page) {
+            state.currentPage = page;
+            renderCustomerList(getPaginatedCustomers());
+            renderPagination();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderPagination() {
+            const totalPages = getTotalPages();
+            if (totalPages <= 1) {
+                pagination.classList.add('hidden');
+                return;
+            }
+            pagination.classList.remove('hidden');
+            pagination.innerHTML = `
+                <button class="pagination-btn" onclick="goToPage(${state.currentPage - 1})" ${state.currentPage === 1 ? 'disabled' : ''}>← Prev</button>
+                <span class="pagination-info">Page ${state.currentPage} of ${totalPages}</span>
+                <button class="pagination-btn" onclick="goToPage(${state.currentPage + 1})" ${state.currentPage === totalPages ? 'disabled' : ''}>Next →</button>
+            `;
+        }
+
+        // Loading Skeleton
+        function showSkeleton() {
+            customerList.innerHTML = Array(6).fill(`
+                <div class="skeleton-card">
+                    <div class="card-header">
+                        <div class="skeleton skeleton-title"></div>
+                        <div class="skeleton skeleton-badge"></div>
+                    </div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton-metrics">
+                        <div class="skeleton skeleton-metric"></div>
+                        <div class="skeleton skeleton-metric"></div>
+                        <div class="skeleton skeleton-metric"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Calculate max values for progress bars
+        function getMaxValues() {
+            return {
+                pages: Math.max(...state.customers.map(c => c.totalPages)),
+                assets: Math.max(...state.customers.map(c => c.totalAssets)),
+                fragments: Math.max(...state.customers.map(c => c.contentFragments))
+            };
+        }
+
+        // Draw sparkline
+        function drawSparkline(canvas, data, color) {
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width = canvas.offsetWidth * 2;
+            const height = canvas.height = canvas.offsetHeight * 2;
+            ctx.scale(2, 2);
+
+            const w = width / 2;
+            const h = height / 2;
+            const padding = 2;
+            const max = Math.max(...data);
+            const min = Math.min(...data);
+            const range = max - min || 1;
+
+            ctx.beginPath();
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            data.forEach((value, i) => {
+                const x = padding + (i / (data.length - 1)) * (w - padding * 2);
+                const y = h - padding - ((value - min) / range) * (h - padding * 2);
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+
+            ctx.stroke();
+
+            // Draw endpoint dot
+            const lastX = w - padding;
+            const lastY = h - padding - ((data[data.length - 1] - min) / range) * (h - padding * 2);
+            ctx.beginPath();
+            ctx.fillStyle = color;
+            ctx.arc(lastX, lastY, 3, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Render Functions
+        function renderCustomerList(customers) {
+            if (customers.length === 0) {
+                customerList.innerHTML = '<div class="no-results">No customers found</div>';
+                return;
+            }
+
+            const maxValues = getMaxValues();
+
+            customerList.innerHTML = customers.map(c => {
+                const totalHistory = c.history.pages.map((p, i) =>
+                    p + c.history.assets[i] + c.history.fragments[i]
+                );
+
+                return `
+                <div class="customer-card view-transition" onclick="showCustomerDetail('${c.customerId}')" tabindex="0" role="button" aria-label="View ${c.customerName}">
+                    <div class="card-header">
+                        <div class="card-header-left">
+                            <button class="favorite-btn ${isFavorite(c.customerId) ? 'active' : ''}"
+                                    onclick="toggleFavorite('${c.customerId}', event)"
+                                    aria-label="${isFavorite(c.customerId) ? 'Remove from favorites' : 'Add to favorites'}">
+                                ${isFavorite(c.customerId) ? '★' : '☆'}
+                            </button>
+                            <div>
+                                <div class="customer-name">${c.customerName}</div>
+                                <div class="customer-id">${c.customerId}</div>
+                            </div>
+                        </div>
+                        <span class="industry-badge">${c.industry}</span>
+                    </div>
+                    <div class="card-metrics">
+                        <div class="metric-item">
+                            <span class="metric-value">${formatNumber(c.totalPages)}</span>
+                            <span class="metric-label">Pages</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill pages" style="width: ${(c.totalPages / maxValues.pages) * 100}%"></div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value">${formatNumber(c.totalAssets)}</span>
+                            <span class="metric-label">Assets</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill assets" style="width: ${(c.totalAssets / maxValues.assets) * 100}%"></div>
+                            </div>
+                        </div>
+                        <div class="metric-item">
+                            <span class="metric-value">${formatNumber(c.contentFragments)}</span>
+                            <span class="metric-label">Fragments</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill fragments" style="width: ${(c.contentFragments / maxValues.fragments) * 100}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="sparkline-container">
+                        <canvas class="sparkline" data-customer="${c.customerId}"></canvas>
+                    </div>
+                </div>
+            `}).join('');
+
+            // Draw sparklines after render
+            requestAnimationFrame(() => {
+                customers.forEach(c => {
+                    const canvas = document.querySelector(`canvas[data-customer="${c.customerId}"]`);
+                    if (canvas) {
+                        const totalHistory = c.history.pages.map((p, i) =>
+                            p + c.history.assets[i] + c.history.fragments[i]
+                        );
+                        drawSparkline(canvas, totalHistory, '#1a73e8');
+                    }
+                });
+            });
+        }
+
+        function getIndustryAverages(industry) {
+            const industryCustomers = state.customers.filter(c => c.industry === industry);
+            const count = industryCustomers.length;
+            return {
+                pages: Math.round(industryCustomers.reduce((sum, c) => sum + c.totalPages, 0) / count),
+                assets: Math.round(industryCustomers.reduce((sum, c) => sum + c.totalAssets, 0) / count),
+                fragments: Math.round(industryCustomers.reduce((sum, c) => sum + c.contentFragments, 0) / count)
+            };
+        }
+
+        function renderCustomerMetrics(customer) {
+            const industryAvg = getIndustryAverages(customer.industry);
+            const maxForComparison = {
+                pages: Math.max(customer.totalPages, industryAvg.pages) * 1.2,
+                assets: Math.max(customer.totalAssets, industryAvg.assets) * 1.2,
+                fragments: Math.max(customer.contentFragments, industryAvg.fragments) * 1.2
+            };
+
+            customerDetail.innerHTML = `
+                <div class="detail-header">
+                    <button class="back-btn" onclick="showListView()" aria-label="Back to list">←</button>
+                    <div class="detail-title">
+                        <h2>${customer.customerName}</h2>
+                        <span class="industry-badge">${customer.industry}</span>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="action-btn ${isFavorite(customer.customerId) ? 'active' : ''}"
+                                onclick="toggleFavorite('${customer.customerId}', event)"
+                                aria-label="Toggle favorite">
+                            ${isFavorite(customer.customerId) ? '★' : '☆'}
+                        </button>
+                        <button class="action-btn" onclick="shareCustomer('${customer.customerId}')" aria-label="Share">↗</button>
+                    </div>
+                </div>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value">
+                            ${formatNumber(customer.totalPages)}
+                            <span class="growth-indicator ${customer.growth.pages >= 0 ? 'positive' : 'negative'}">
+                                ${customer.growth.pages >= 0 ? '+' : ''}${customer.growth.pages}%
+                            </span>
+                        </div>
+                        <div class="metric-label">Pages</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">
+                            ${formatNumber(customer.totalAssets)}
+                            <span class="growth-indicator ${customer.growth.assets >= 0 ? 'positive' : 'negative'}">
+                                ${customer.growth.assets >= 0 ? '+' : ''}${customer.growth.assets}%
+                            </span>
+                        </div>
+                        <div class="metric-label">Assets</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value">
+                            ${formatNumber(customer.contentFragments)}
+                            <span class="growth-indicator ${customer.growth.fragments >= 0 ? 'positive' : 'negative'}">
+                                ${customer.growth.fragments >= 0 ? '+' : ''}${customer.growth.fragments}%
+                            </span>
+                        </div>
+                        <div class="metric-label">Fragments</div>
+                    </div>
+                </div>
+
+                <div class="industry-comparison">
+                    <h4>vs ${customer.industry} Industry Average</h4>
+                    <div class="comparison-bars">
+                        <div class="comparison-bar-item">
+                            <span class="comparison-bar-label">Pages</span>
+                            <div class="comparison-bar-track">
+                                <div class="comparison-bar-fill customer" style="width: ${(customer.totalPages / maxForComparison.pages) * 100}%"></div>
+                                <div class="comparison-bar-avg" style="left: ${(industryAvg.pages / maxForComparison.pages) * 100}%"></div>
+                            </div>
+                            <span class="comparison-bar-value">${formatNumber(customer.totalPages)}</span>
+                        </div>
+                        <div class="comparison-bar-item">
+                            <span class="comparison-bar-label">Assets</span>
+                            <div class="comparison-bar-track">
+                                <div class="comparison-bar-fill customer" style="width: ${(customer.totalAssets / maxForComparison.assets) * 100}%"></div>
+                                <div class="comparison-bar-avg" style="left: ${(industryAvg.assets / maxForComparison.assets) * 100}%"></div>
+                            </div>
+                            <span class="comparison-bar-value">${formatNumber(customer.totalAssets)}</span>
+                        </div>
+                        <div class="comparison-bar-item">
+                            <span class="comparison-bar-label">Fragments</span>
+                            <div class="comparison-bar-track">
+                                <div class="comparison-bar-fill customer" style="width: ${(customer.contentFragments / maxForComparison.fragments) * 100}%"></div>
+                                <div class="comparison-bar-avg" style="left: ${(industryAvg.fragments / maxForComparison.fragments) * 100}%"></div>
+                            </div>
+                            <span class="comparison-bar-value">${formatNumber(customer.contentFragments)}</span>
+                        </div>
+                    </div>
+                    <div style="font-size: 0.7rem; color: var(--text-secondary); margin-top: 8px;">
+                        Black line = industry average
+                    </div>
+                </div>
+
+                <div class="expandable-section" id="breakdown-section">
+                    <div class="expandable-header" onclick="toggleSection('breakdown-section')">
+                        <h4>Content Breakdown</h4>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <ul class="breakdown-list">
+                                <li class="breakdown-item">
+                                    <span>Blog Posts</span>
+                                    <span>${formatNumber(Math.round(customer.totalPages * 0.3))}</span>
+                                </li>
+                                <li class="breakdown-item">
+                                    <span>Product Pages</span>
+                                    <span>${formatNumber(Math.round(customer.totalPages * 0.25))}</span>
+                                </li>
+                                <li class="breakdown-item">
+                                    <span>Landing Pages</span>
+                                    <span>${formatNumber(Math.round(customer.totalPages * 0.2))}</span>
+                                </li>
+                                <li class="breakdown-item">
+                                    <span>Support Articles</span>
+                                    <span>${formatNumber(Math.round(customer.totalPages * 0.15))}</span>
+                                </li>
+                                <li class="breakdown-item">
+                                    <span>Other Pages</span>
+                                    <span>${formatNumber(Math.round(customer.totalPages * 0.1))}</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section open" id="charts-section">
+                    <div class="expandable-header" onclick="toggleSection('charts-section')">
+                        <h4>Content Distribution</h4>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <div class="chart-controls">
+                                <button class="chart-btn ${state.chartType === 'bar' ? 'active' : ''}" onclick="switchChartType('bar')">Bar</button>
+                                <button class="chart-btn ${state.chartType === 'pie' ? 'active' : ''}" onclick="switchChartType('pie')">Pie</button>
+                                <button class="chart-btn ${state.chartType === 'doughnut' ? 'active' : ''}" onclick="switchChartType('doughnut')">Doughnut</button>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="customer-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="expandable-section open" id="timeseries-section">
+                    <div class="expandable-header" onclick="toggleSection('timeseries-section')">
+                        <h4>Historical Trends (6 Months)</h4>
+                        <span class="expand-icon">▼</span>
+                    </div>
+                    <div class="expandable-content">
+                        <div class="expandable-inner">
+                            <div class="chart-container">
+                                <canvas id="timeseries-chart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="last-updated">Last updated: ${formatDate(customer.lastUpdated)}</div>
+            `;
+
+            createMetricsChart(customer, state.chartType);
+            createTimeseriesChart(customer);
+        }
+
+        function toggleSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            section.classList.toggle('open');
+        }
+
+        function shareCustomer(customerId) {
+            const url = `${window.location.origin}${window.location.pathname}#customer/${customerId}`;
+            navigator.clipboard.writeText(url).then(() => {
+                showToast('Link copied to clipboard!');
+            }).catch(() => {
+                showToast('Failed to copy link');
+            });
+        }
+
+        function createMetricsChart(customer, chartType) {
+            destroyCharts();
+
+            const ctx = document.getElementById('customer-chart');
+            if (!ctx) return;
+
+            const data = {
+                labels: ['Pages', 'Assets', 'Fragments'],
+                datasets: [{
+                    label: 'Content Metrics',
+                    data: [customer.totalPages, customer.totalAssets, customer.contentFragments],
+                    backgroundColor: ['#1a73e8', '#34a853', '#fbbc04'],
+                    borderColor: ['#1557b0', '#2d8f47', '#d9a603'],
+                    borderWidth: 1
+                }]
+            };
+
+            const options = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: chartType !== 'bar',
+                        position: 'bottom'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const value = formatNumber(context.raw);
+                                if (chartType !== 'bar') {
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((context.raw / total) * 100).toFixed(1);
+                                    return `${context.label}: ${value} (${percentage}%)`;
+                                }
+                                return `${context.label}: ${value}`;
+                            }
+                        }
+                    }
+                }
+            };
+
+            if (chartType === 'bar') {
+                options.scales = {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: value => formatNumber(value)
+                        }
+                    }
+                };
+            }
+
+            state.charts.push(new Chart(ctx, {
+                type: chartType,
+                data: data,
+                options: options
+            }));
+        }
+
+        function createTimeseriesChart(customer) {
+            const ctx = document.getElementById('timeseries-chart');
+            if (!ctx) return;
+
+            const months = ['6mo ago', '5mo ago', '4mo ago', '3mo ago', '2mo ago', '1mo ago', 'Now'];
+
+            state.charts.push(new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [
+                        {
+                            label: 'Pages',
+                            data: customer.history.pages,
+                            borderColor: '#1a73e8',
+                            backgroundColor: 'rgba(26, 115, 232, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Assets',
+                            data: customer.history.assets,
+                            borderColor: '#34a853',
+                            backgroundColor: 'rgba(52, 168, 83, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Fragments',
+                            data: customer.history.fragments,
+                            borderColor: '#fbbc04',
+                            backgroundColor: 'rgba(251, 188, 4, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${formatNumber(context.raw)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: value => formatNumber(value)
+                            }
+                        }
+                    }
+                }
+            }));
+        }
+
+        function destroyCharts() {
+            state.charts.forEach(chart => chart.destroy());
+            state.charts = [];
+        }
+
+        function switchChartType(type) {
+            state.chartType = type;
+            if (state.selectedCustomer) {
+                renderCustomerMetrics(state.selectedCustomer);
+            }
+        }
+
+        // Comparison View
+        function toggleCustomerSelection(customerId) {
+            const index = state.selectedForComparison.indexOf(customerId);
+            if (index > -1) {
+                state.selectedForComparison.splice(index, 1);
+            } else if (state.selectedForComparison.length < 4) {
+                state.selectedForComparison.push(customerId);
+            } else {
+                showToast('Maximum 4 customers can be compared');
+                return;
+            }
+            renderComparisonView();
+        }
+
+        function togglePercentages() {
+            state.showPercentages = !state.showPercentages;
+            renderComparisonView();
+        }
+
+        function renderComparisonView() {
+            const selectedCustomers = state.selectedForComparison.length > 0
+                ? state.customers.filter(c => state.selectedForComparison.includes(c.customerId))
+                : state.customers;
+
+            const totals = selectedCustomers.reduce((acc, c) => ({
+                customers: acc.customers + 1,
+                pages: acc.pages + c.totalPages,
+                assets: acc.assets + c.totalAssets,
+                fragments: acc.fragments + c.contentFragments
+            }), { customers: 0, pages: 0, assets: 0, fragments: 0 });
+
+            const grandTotal = totals.pages + totals.assets + totals.fragments;
+
+            const industryData = selectedCustomers.reduce((acc, c) => {
+                const total = c.totalPages + c.totalAssets + c.contentFragments;
+                acc[c.industry] = (acc[c.industry] || 0) + total;
+                return acc;
+            }, {});
+
+            const topCustomers = [...selectedCustomers]
+                .map(c => ({
+                    name: c.customerName,
+                    total: c.totalPages + c.totalAssets + c.contentFragments
+                }))
+                .sort((a, b) => b.total - a.total)
+                .slice(0, 5);
+
+            // Build heatmap data
+            const maxValues = getMaxValues();
+
+            comparisonView.innerHTML = `
+                <div class="comparison-header">
+                    <button class="back-btn" onclick="showListView()" aria-label="Back to list">←</button>
+                    <h2>Customer Comparison</h2>
+                    <div class="comparison-controls">
+                        <button class="toggle-btn ${state.showPercentages ? 'active' : ''}" onclick="togglePercentages()">
+                            ${state.showPercentages ? '% Mode' : '# Mode'}
+                        </button>
+                    </div>
+                </div>
+
+                <div class="customer-select-section">
+                    <h4>Select customers to compare (max 4):</h4>
+                    <div class="customer-chips">
+                        ${state.customers.map(c => `
+                            <span class="customer-chip ${state.selectedForComparison.includes(c.customerId) ? 'selected' : ''}"
+                                  onclick="toggleCustomerSelection('${c.customerId}')">
+                                ${c.customerName}
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">${formatNumber(totals.customers)}</div>
+                        <div class="stat-label">Customers</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${state.showPercentages ? ((totals.pages / grandTotal) * 100).toFixed(1) + '%' : formatNumber(totals.pages)}</div>
+                        <div class="stat-label">Total Pages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${state.showPercentages ? ((totals.assets / grandTotal) * 100).toFixed(1) + '%' : formatNumber(totals.assets)}</div>
+                        <div class="stat-label">Total Assets</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${state.showPercentages ? ((totals.fragments / grandTotal) * 100).toFixed(1) + '%' : formatNumber(totals.fragments)}</div>
+                        <div class="stat-label">Total Fragments</div>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <h3>Content Heatmap</h3>
+                    <div class="heatmap-container">
+                        <div class="heatmap">
+                            <div class="heatmap-row">
+                                <div class="heatmap-label"></div>
+                                <div class="heatmap-header">Pages</div>
+                                <div class="heatmap-header">Assets</div>
+                                <div class="heatmap-header">Fragments</div>
+                            </div>
+                            ${selectedCustomers.slice(0, 10).map(c => {
+                                const pagesIntensity = c.totalPages / maxValues.pages;
+                                const assetsIntensity = c.totalAssets / maxValues.assets;
+                                const fragmentsIntensity = c.contentFragments / maxValues.fragments;
+                                return `
+                                <div class="heatmap-row">
+                                    <div class="heatmap-label" title="${c.customerName}">${c.customerName}</div>
+                                    <div class="heatmap-cell" style="background: rgba(26, 115, 232, ${0.2 + pagesIntensity * 0.8})">${formatNumber(c.totalPages)}</div>
+                                    <div class="heatmap-cell" style="background: rgba(52, 168, 83, ${0.2 + assetsIntensity * 0.8})">${formatNumber(c.totalAssets)}</div>
+                                    <div class="heatmap-cell" style="background: rgba(251, 188, 4, ${0.2 + fragmentsIntensity * 0.8})">${formatNumber(c.contentFragments)}</div>
+                                </div>
+                            `}).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                ${state.selectedForComparison.length >= 2 ? `
+                <div class="chart-section">
+                    <h3>Radar Comparison</h3>
+                    <div class="comparison-chart-container">
+                        <canvas id="radar-chart"></canvas>
+                    </div>
+                </div>
+                ` : ''}
+
+                <div class="chart-section">
+                    <h3>Content by Industry</h3>
+                    <div class="comparison-chart-container">
+                        <canvas id="industry-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-section">
+                    <h3>Top ${Math.min(5, selectedCustomers.length)} Customers by Total Content</h3>
+                    <div class="comparison-chart-container">
+                        <canvas id="top-customers-chart"></canvas>
+                    </div>
+                </div>
+            `;
+
+            destroyCharts();
+
+            // Radar Chart for selected customers
+            if (state.selectedForComparison.length >= 2) {
+                const radarCtx = document.getElementById('radar-chart');
+                const radarCustomers = state.customers.filter(c => state.selectedForComparison.includes(c.customerId));
+                const colors = ['#1a73e8', '#ea4335', '#34a853', '#fbbc04'];
+
+                state.charts.push(new Chart(radarCtx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Pages', 'Assets', 'Fragments'],
+                        datasets: radarCustomers.map((c, i) => ({
+                            label: c.customerName,
+                            data: [
+                                (c.totalPages / maxValues.pages) * 100,
+                                (c.totalAssets / maxValues.assets) * 100,
+                                (c.contentFragments / maxValues.fragments) * 100
+                            ],
+                            borderColor: colors[i],
+                            backgroundColor: colors[i] + '33',
+                            borderWidth: 2
+                        }))
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            r: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: {
+                                    callback: value => value + '%'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                position: 'bottom'
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return `${context.dataset.label}: ${context.raw.toFixed(1)}% of max`;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }));
+            }
+
+            // Industry Chart
+            const industryCtx = document.getElementById('industry-chart');
+            state.charts.push(new Chart(industryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(industryData),
+                    datasets: [{
+                        data: Object.values(industryData),
+                        backgroundColor: ['#1a73e8', '#34a853', '#fbbc04', '#ea4335', '#9c27b0', '#00bcd4', '#ff9800', '#795548']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right'
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = formatNumber(context.raw);
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = ((context.raw / total) * 100).toFixed(1);
+                                    return state.showPercentages
+                                        ? `${context.label}: ${percentage}%`
+                                        : `${context.label}: ${value} (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            }));
+
+            // Top Customers Chart
+            const topCtx = document.getElementById('top-customers-chart');
+            state.charts.push(new Chart(topCtx, {
+                type: 'bar',
+                data: {
+                    labels: topCustomers.map(c => c.name),
+                    datasets: [{
+                        label: 'Total Content',
+                        data: topCustomers.map(c => c.total),
+                        backgroundColor: '#1a73e8',
+                        borderColor: '#1557b0',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    if (state.showPercentages) {
+                                        const total = topCustomers.reduce((sum, c) => sum + c.total, 0);
+                                        return `${((context.raw / total) * 100).toFixed(1)}%`;
+                                    }
+                                    return `Total: ${formatNumber(context.raw)}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: value => state.showPercentages
+                                    ? ((value / topCustomers.reduce((sum, c) => sum + c.total, 0)) * 100).toFixed(0) + '%'
+                                    : formatNumber(value)
+                            }
+                        }
+                    }
+                }
+            }));
+        }
+
+        // Navigation Functions
+        function showCustomerDetail(customerId) {
+            state.selectedCustomer = state.customers.find(c => c.customerId === customerId);
+            if (!state.selectedCustomer) return;
+
+            state.currentView = 'detail';
+            window.location.hash = `customer/${customerId}`;
+
+            filterSection.classList.add('hidden');
+            customerList.classList.add('hidden');
+            pagination.classList.add('hidden');
+            comparisonView.classList.add('hidden');
+            customerDetail.classList.remove('hidden');
+            customerDetail.classList.add('view-transition');
+
+            renderCustomerMetrics(state.selectedCustomer);
+        }
+
+        function showListView() {
+            state.currentView = 'list';
+            state.selectedCustomer = null;
+            window.location.hash = '';
+
+            destroyCharts();
+
+            filterSection.classList.remove('hidden');
+            customerList.classList.remove('hidden');
+            customerDetail.classList.add('hidden');
+            comparisonView.classList.add('hidden');
+            customerList.classList.add('view-transition');
+            renderPagination();
+        }
+
+        function showComparisonView() {
+            state.currentView = 'comparison';
+            window.location.hash = 'comparison';
+
+            destroyCharts();
+
+            filterSection.classList.add('hidden');
+            customerList.classList.add('hidden');
+            pagination.classList.add('hidden');
+            customerDetail.classList.add('hidden');
+            comparisonView.classList.remove('hidden');
+            comparisonView.classList.add('view-transition');
+
+            renderComparisonView();
+        }
+
+        // Hash Routing
+        function handleHashChange() {
+            const hash = window.location.hash.slice(1);
+
+            if (hash.startsWith('customer/')) {
+                const customerId = hash.replace('customer/', '');
+                showCustomerDetail(customerId);
+            } else if (hash === 'comparison') {
+                showComparisonView();
+            } else {
+                showListView();
+            }
+        }
+
+        // Pull to Refresh
+        let touchStartY = 0;
+        let touchMoveY = 0;
+        let isPulling = false;
+
+        document.addEventListener('touchstart', (e) => {
+            if (window.scrollY === 0 && state.currentView === 'list') {
+                touchStartY = e.touches[0].clientY;
+                isPulling = true;
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+            if (!isPulling) return;
+            touchMoveY = e.touches[0].clientY;
+            const pullDistance = touchMoveY - touchStartY;
+
+            if (pullDistance > 50 && pullDistance < 150) {
+                pullIndicator.classList.add('visible');
+                pullIndicator.querySelector('.pull-text').textContent = 'Release to refresh';
+            } else if (pullDistance > 0) {
+                pullIndicator.classList.add('visible');
+                pullIndicator.querySelector('.pull-text').textContent = 'Pull to refresh';
+            }
+        }, { passive: true });
+
+        document.addEventListener('touchend', () => {
+            if (!isPulling) return;
+            const pullDistance = touchMoveY - touchStartY;
+
+            if (pullDistance > 100) {
+                pullIndicator.classList.add('refreshing');
+                pullIndicator.querySelector('.pull-text').textContent = 'Refreshing...';
+
+                // Simulate refresh
+                setTimeout(() => {
+                    pullIndicator.classList.remove('visible', 'refreshing');
+                    showToast('Data refreshed');
+                    applyFilters();
+                }, 1000);
+            } else {
+                pullIndicator.classList.remove('visible');
+            }
+
+            isPulling = false;
+            touchStartY = 0;
+            touchMoveY = 0;
+        });
+
+        // Event Listeners
+        searchInput.addEventListener('input', debounce(function(e) {
+            const value = e.target.value;
+            searchClear.classList.toggle('hidden', !value);
+            state.searchQuery = value;
+            applyFilters();
+        }, 200));
+
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                clearSearch();
+            }
+        });
+
+        window.addEventListener('hashchange', handleHashChange);
+
+        // Keyboard navigation for cards
+        customerList.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const card = e.target.closest('.customer-card');
+                if (card) {
+                    e.preventDefault();
+                    card.click();
+                }
+            }
+        });
+
+        // Initialize
+        function init() {
+            showSkeleton();
+            initIndustryFilter();
+
+            // Simulate loading
+            setTimeout(() => {
+                applyFilters();
+                handleHashChange();
+            }, 500);
+        }
+
+        init();
+    </script>
+</body>
+</html>
