@@ -3,32 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1a73e8">
-    <title>Know Your Customers</title>
+    <meta name="theme-color" content="#8B2942">
+    <title>Know Your Customers — Dragon Dens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=MedievalSharp&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #1a73e8;
-            --primary-dark: #1557b0;
-            --primary-light: #e8f0fe;
-            --background: #f8f9fa;
-            --surface: #ffffff;
-            --text-primary: #202124;
-            --text-secondary: #5f6368;
-            --border: #dadce0;
-            --success: #34a853;
-            --warning: #fbbc04;
-            --error: #ea4335;
+            --cream: #FAF8F5;
+            --cream-dark: #F0EDE8;
+            --burgundy: #8B2942;
+            --burgundy-light: #A83D56;
+            --burgundy-pale: #F5E8EB;
+            --charcoal: #2D2A26;
+            --charcoal-light: #4A4640;
+            --gold: #C9A962;
+            --gold-light: #E8D9A8;
+            --sage: #5A7A5A;
+            --sage-light: #E8F0E8;
+            --rose: #D4A5A5;
+            --text-primary: #2D2A26;
+            --text-secondary: #6B6560;
+            --text-muted: #9B958E;
+            --border: #E5E0DA;
+            --border-dark: #D0C9C0;
+
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, sans-serif;
+
             --touch-target: 44px;
-            --spacing-xs: 8px;
-            --spacing-sm: 12px;
-            --spacing-md: 16px;
-            --spacing-lg: 24px;
-            --spacing-xl: 32px;
-            --radius-sm: 4px;
-            --radius-md: 8px;
-            --radius-lg: 12px;
-            --shadow: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
-            --shadow-lg: 0 3px 6px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.12);
+            --space-1: 4px;
+            --space-2: 8px;
+            --space-3: 12px;
+            --space-4: 16px;
+            --space-5: 24px;
+            --space-6: 32px;
+            --space-7: 48px;
+            --space-8: 64px;
+            --space-9: 96px;
+        }
+
+        /* Dragon Theme Variables */
+        [data-theme="dragon"] {
+            --cream: #0D0A14;
+            --cream-dark: #1A1525;
+            --burgundy: #FF6B35;
+            --burgundy-light: #FF8C5A;
+            --burgundy-pale: #2D1F2E;
+            --charcoal: #F5E6D3;
+            --charcoal-light: #E8D5BE;
+            --gold: #FFD700;
+            --gold-light: #FFF4B8;
+            --sage: #9B59B6;
+            --sage-light: #2D1F3D;
+            --rose: #FF4757;
+            --text-primary: #F5E6D3;
+            --text-secondary: #B8A99A;
+            --text-muted: #7A6B5A;
+            --border: #2D2438;
+            --border-dark: #3D3048;
+
+            --font-display: 'Cinzel', 'MedievalSharp', Georgia, serif;
+            --font-body: 'MedievalSharp', Georgia, serif;
+
+            --dragon-fire: linear-gradient(135deg, #FF6B35 0%, #FFD700 50%, #FF4757 100%);
+            --dragon-scale: #1A1525;
+            --dragon-ember: #FF4757;
+            --dragon-glow: rgba(255, 107, 53, 0.4);
         }
 
         * {
@@ -37,30 +78,43 @@
             padding: 0;
         }
 
+        html {
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            background: var(--background);
+            font-family: var(--font-body);
+            background: var(--cream);
             color: var(--text-primary);
             line-height: 1.5;
             min-height: 100vh;
-            overflow-x: hidden;
+        }
+
+        /* Texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.02;
+            pointer-events: none;
+            z-index: 1000;
         }
 
         #app {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            position: relative;
         }
 
-        /* View Transitions */
-        .view-transition {
-            animation: fadeSlideIn 0.3s ease-out;
-        }
-
-        @keyframes fadeSlideIn {
+        /* Orchestrated page entrance */
+        @keyframes revealUp {
             from {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translateY(20px);
             }
             to {
                 opacity: 1;
@@ -68,93 +122,143 @@
             }
         }
 
-        @keyframes fadeSlideOut {
+        @keyframes revealScale {
             from {
-                opacity: 1;
-                transform: translateY(0);
+                opacity: 0;
+                transform: scale(0.95);
             }
             to {
-                opacity: 0;
-                transform: translateY(-10px);
+                opacity: 1;
+                transform: scale(1);
             }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .reveal {
+            animation: revealUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .reveal-scale {
+            animation: revealScale 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         /* Header */
         #app-header {
+            background: var(--cream);
+            border-bottom: 1px solid var(--border);
             position: sticky;
             top: 0;
             z-index: 100;
-            background: var(--primary);
-            color: white;
-            padding: var(--spacing-md);
+        }
+
+        .header-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: var(--space-4) var(--space-5);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: var(--shadow);
-            gap: var(--spacing-sm);
-            flex-wrap: wrap;
+            gap: var(--space-4);
         }
 
-        #app-header h1 {
-            font-size: 1.25rem;
-            font-weight: 600;
+        .brand {
+            display: flex;
+            align-items: baseline;
+            gap: var(--space-3);
+        }
+
+        .brand h1 {
+            font-family: var(--font-display);
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            font-weight: 400;
+            color: var(--charcoal);
+            letter-spacing: -0.01em;
+        }
+
+        .brand-tag {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--burgundy);
+            font-weight: 500;
+            background: var(--burgundy-pale);
+            padding: var(--space-1) var(--space-2);
+            border-radius: 2px;
         }
 
         .header-actions {
             display: flex;
-            gap: var(--spacing-xs);
-            flex-wrap: wrap;
+            gap: var(--space-2);
         }
 
-        .header-btn {
-            background: rgba(255,255,255,0.2);
-            color: white;
-            border: none;
-            padding: var(--spacing-xs) var(--spacing-md);
-            border-radius: var(--radius-md);
-            font-size: 0.875rem;
+        .btn {
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
             font-weight: 500;
+            padding: var(--space-2) var(--space-4);
+            border-radius: 2px;
             cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
             min-height: var(--touch-target);
-            min-width: var(--touch-target);
-            transition: background 0.2s;
-            display: flex;
+            display: inline-flex;
             align-items: center;
-            gap: var(--spacing-xs);
+            gap: var(--space-2);
+            text-decoration: none;
+            border: 1px solid transparent;
         }
 
-        .header-btn:hover {
-            background: rgba(255,255,255,0.3);
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border-color: var(--border);
         }
 
-        .header-btn:active {
-            background: rgba(255,255,255,0.4);
+        .btn-ghost:hover {
+            background: var(--cream-dark);
+            border-color: var(--border-dark);
+            color: var(--text-primary);
+        }
+
+        .btn-primary {
+            background: var(--burgundy);
+            color: var(--cream);
+            border-color: var(--burgundy);
+        }
+
+        .btn-primary:hover {
+            background: var(--burgundy-light);
         }
 
         /* Main Content */
         #main-content {
             flex: 1;
-            padding: var(--spacing-md);
-            max-width: 1200px;
+            max-width: 1400px;
             margin: 0 auto;
             width: 100%;
+            padding: var(--space-6) var(--space-5);
         }
 
         /* Pull to Refresh */
         #pull-indicator {
             position: fixed;
-            top: 60px;
+            top: 80px;
             left: 50%;
             transform: translateX(-50%) translateY(-100%);
-            background: var(--surface);
-            padding: var(--spacing-sm) var(--spacing-md);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: var(--space-3) var(--space-5);
+            border-radius: 100px;
             z-index: 99;
-            transition: transform 0.3s;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             display: flex;
             align-items: center;
-            gap: var(--spacing-sm);
+            gap: var(--space-3);
+            font-size: 0.8125rem;
+            font-weight: 500;
         }
 
         #pull-indicator.visible {
@@ -166,7 +270,7 @@
         }
 
         .pull-arrow {
-            font-size: 1.25rem;
+            font-size: 1rem;
             transition: transform 0.3s;
         }
 
@@ -177,37 +281,43 @@
 
         /* Filter Section */
         #filter-section {
-            margin-bottom: var(--spacing-lg);
+            margin-bottom: var(--space-7);
         }
 
         .search-container {
             position: relative;
-            display: flex;
-            align-items: center;
-            margin-bottom: var(--spacing-md);
+            margin-bottom: var(--space-5);
         }
 
         #search-input {
             width: 100%;
-            padding: var(--spacing-sm) var(--spacing-md);
-            padding-right: var(--touch-target);
+            padding: var(--space-4) var(--space-5);
+            padding-right: calc(var(--touch-target) + var(--space-2));
+            font-family: var(--font-body);
             font-size: 1rem;
             border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            background: var(--surface);
-            min-height: var(--touch-target);
-            transition: border-color 0.2s, box-shadow 0.2s;
+            border-radius: 2px;
+            background: var(--cream);
+            color: var(--text-primary);
+            min-height: 56px;
+            transition: all 0.2s;
+        }
+
+        #search-input::placeholder {
+            color: var(--text-muted);
         }
 
         #search-input:focus {
             outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+            border-color: var(--burgundy);
+            box-shadow: 0 0 0 3px var(--burgundy-pale);
         }
 
         #search-clear {
             position: absolute;
-            right: var(--spacing-xs);
+            right: var(--space-2);
+            top: 50%;
+            transform: translateY(-50%);
             background: none;
             border: none;
             width: var(--touch-target);
@@ -216,14 +326,15 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            color: var(--text-secondary);
+            color: var(--text-muted);
             font-size: 1.25rem;
-            border-radius: 50%;
-            transition: background 0.2s;
+            border-radius: 2px;
+            transition: all 0.2s;
         }
 
         #search-clear:hover {
-            background: rgba(0,0,0,0.05);
+            color: var(--text-primary);
+            background: var(--cream-dark);
         }
 
         #search-clear.hidden {
@@ -232,49 +343,98 @@
 
         .filter-row {
             display: flex;
-            gap: var(--spacing-sm);
+            gap: var(--space-4);
             flex-wrap: wrap;
             align-items: center;
         }
 
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .filter-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
         .filter-select, .filter-input {
-            padding: var(--spacing-xs) var(--spacing-sm);
+            font-family: var(--font-body);
+            padding: var(--space-2) var(--space-3);
             font-size: 0.875rem;
             border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            background: var(--surface);
+            border-radius: 2px;
+            background: var(--cream);
+            color: var(--text-primary);
             min-height: var(--touch-target);
             cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-select:hover, .filter-input:hover {
+            border-color: var(--border-dark);
         }
 
         .filter-select:focus, .filter-input:focus {
             outline: none;
-            border-color: var(--primary);
+            border-color: var(--burgundy);
         }
 
         .filter-input {
             width: 140px;
         }
 
-        .filter-label {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            margin-right: -4px;
+        /* Section Header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: var(--space-5);
+            padding-bottom: var(--space-4);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 400;
+            color: var(--charcoal);
+        }
+
+        .section-count {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
         }
 
         /* Customer List */
         #customer-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--spacing-md);
+            display: grid;
+            gap: var(--space-4);
+            grid-template-columns: 1fr;
         }
 
-        /* Skeleton Loading */
+        @media (min-width: 640px) {
+            #customer-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            #customer-list {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Skeleton */
         .skeleton {
-            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background: linear-gradient(90deg, var(--cream-dark) 25%, var(--cream) 50%, var(--cream-dark) 75%);
             background-size: 200% 100%;
             animation: shimmer 1.5s infinite;
-            border-radius: var(--radius-md);
+            border-radius: 2px;
         }
 
         @keyframes shimmer {
@@ -283,78 +443,97 @@
         }
 
         .skeleton-card {
-            background: var(--surface);
-            border-radius: var(--radius-lg);
-            padding: var(--spacing-md);
-            box-shadow: var(--shadow);
-            width: 100%;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            padding: var(--space-5);
+            min-height: 220px;
         }
 
-        .skeleton-title {
-            height: 20px;
-            width: 70%;
-            margin-bottom: var(--spacing-sm);
-        }
-
-        .skeleton-badge {
-            height: 20px;
-            width: 60px;
-        }
-
-        .skeleton-text {
+        .skeleton-line {
             height: 16px;
-            width: 40%;
-            margin-bottom: var(--spacing-xs);
+            margin-bottom: var(--space-3);
         }
 
-        .skeleton-metrics {
-            display: flex;
-            gap: var(--spacing-md);
-            margin-top: var(--spacing-md);
-        }
+        .skeleton-line.w-70 { width: 70%; }
+        .skeleton-line.w-40 { width: 40%; }
+        .skeleton-line.w-full { width: 100%; }
 
-        .skeleton-metric {
-            height: 40px;
-            width: 60px;
+        .skeleton-number {
+            height: 36px;
+            width: 80px;
+            margin-bottom: var(--space-2);
         }
 
         /* Customer Card */
         .customer-card {
-            background: var(--surface);
-            border-radius: var(--radius-lg);
-            padding: var(--spacing-md);
-            box-shadow: var(--shadow);
+            background: var(--cream);
+            border: 1px solid var(--border);
+            padding: var(--space-5);
             cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.2s;
-            width: 100%;
-            min-height: var(--touch-target);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             position: relative;
+            overflow: hidden;
+        }
+
+        .customer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: var(--burgundy);
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .customer-card:hover {
+            border-color: var(--burgundy);
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+            box-shadow: 0 8px 32px rgba(45, 42, 38, 0.08);
+        }
+
+        .customer-card:hover::before {
+            transform: scaleY(1);
         }
 
         .customer-card:active {
             transform: translateY(0);
         }
 
-        .customer-card.selected {
-            border: 2px solid var(--primary);
-        }
-
-        .card-header {
+        .card-top {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: var(--spacing-sm);
+            margin-bottom: var(--space-4);
         }
 
-        .card-header-left {
+        .card-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .customer-name {
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            color: var(--charcoal);
+            margin-bottom: var(--space-1);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .customer-id {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.02em;
+        }
+
+        .card-actions {
             display: flex;
-            align-items: flex-start;
-            gap: var(--spacing-sm);
+            align-items: center;
+            gap: var(--space-2);
         }
 
         .favorite-btn {
@@ -362,98 +541,82 @@
             border: none;
             font-size: 1.25rem;
             cursor: pointer;
-            padding: 4px;
-            color: var(--text-secondary);
-            transition: color 0.2s, transform 0.2s;
+            padding: var(--space-2);
+            color: var(--border-dark);
+            transition: all 0.2s;
             min-width: var(--touch-target);
             min-height: var(--touch-target);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: -8px;
+            margin: calc(var(--space-2) * -1);
         }
 
         .favorite-btn:hover {
+            color: var(--gold);
             transform: scale(1.1);
         }
 
         .favorite-btn.active {
-            color: var(--warning);
-        }
-
-        .customer-name {
-            font-weight: 600;
-            font-size: 1rem;
-            color: var(--text-primary);
-        }
-
-        .customer-id {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            margin-top: 2px;
+            color: var(--gold);
         }
 
         .industry-badge {
-            background: var(--primary);
-            color: white;
-            padding: 2px var(--spacing-xs);
-            border-radius: var(--radius-sm);
-            font-size: 0.75rem;
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--burgundy);
             font-weight: 500;
             white-space: nowrap;
         }
 
         .card-metrics {
-            display: flex;
-            gap: var(--spacing-md);
-            flex-wrap: wrap;
-            margin-bottom: var(--spacing-sm);
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-3);
+            margin-bottom: var(--space-4);
         }
 
         .metric-item {
             display: flex;
             flex-direction: column;
-            flex: 1;
-            min-width: 70px;
         }
 
         .metric-value {
-            font-weight: 600;
-            font-size: 1.125rem;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 4px;
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            line-height: 1.1;
+            margin-bottom: var(--space-1);
         }
 
         .metric-label {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
-        /* Progress Bars */
-        .progress-bar {
-            height: 4px;
+        .metric-bar {
+            height: 2px;
             background: var(--border);
-            border-radius: 2px;
-            margin-top: 4px;
+            margin-top: var(--space-2);
             overflow: hidden;
         }
 
-        .progress-fill {
+        .metric-bar-fill {
             height: 100%;
-            border-radius: 2px;
-            transition: width 0.5s ease-out;
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .progress-fill.pages { background: var(--primary); }
-        .progress-fill.assets { background: var(--success); }
-        .progress-fill.fragments { background: var(--warning); }
+        .metric-bar-fill.pages { background: var(--burgundy); }
+        .metric-bar-fill.assets { background: var(--sage); }
+        .metric-bar-fill.fragments { background: var(--gold); }
 
         /* Sparkline */
         .sparkline-container {
-            margin-top: var(--spacing-sm);
-            height: 30px;
+            height: 32px;
             width: 100%;
         }
 
@@ -463,10 +626,21 @@
         }
 
         .no-results {
+            grid-column: 1 / -1;
             text-align: center;
-            padding: var(--spacing-xl);
+            padding: var(--space-9) var(--space-5);
+        }
+
+        .no-results-icon {
+            font-size: 3rem;
+            margin-bottom: var(--space-4);
+            opacity: 0.3;
+        }
+
+        .no-results-text {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
             color: var(--text-secondary);
-            width: 100%;
         }
 
         /* Pagination */
@@ -474,95 +648,57 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: var(--spacing-sm);
-            margin-top: var(--spacing-lg);
-            padding: var(--spacing-md);
+            gap: var(--space-4);
+            margin-top: var(--space-7);
+            padding-top: var(--space-6);
+            border-top: 1px solid var(--border);
         }
 
         .pagination-btn {
-            background: var(--surface);
+            background: transparent;
             border: 1px solid var(--border);
-            padding: var(--spacing-xs) var(--spacing-md);
-            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            padding: var(--space-2) var(--space-4);
+            border-radius: 2px;
             cursor: pointer;
             min-height: var(--touch-target);
-            min-width: var(--touch-target);
             transition: all 0.2s;
+            color: var(--text-secondary);
         }
 
         .pagination-btn:hover:not(:disabled) {
-            border-color: var(--primary);
-            color: var(--primary);
+            border-color: var(--burgundy);
+            color: var(--burgundy);
         }
 
         .pagination-btn:disabled {
-            opacity: 0.5;
+            opacity: 0.4;
             cursor: not-allowed;
         }
 
         .pagination-info {
-            font-size: 0.875rem;
-            color: var(--text-secondary);
+            font-size: 0.8125rem;
+            color: var(--text-muted);
         }
 
         /* Detail View */
         #customer-detail {
-            background: var(--surface);
-            border-radius: var(--radius-lg);
-            padding: var(--spacing-md);
-            box-shadow: var(--shadow);
+            animation: revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         .detail-header {
             display: flex;
-            align-items: center;
-            gap: var(--spacing-md);
-            margin-bottom: var(--spacing-lg);
-            padding-bottom: var(--spacing-md);
+            align-items: flex-start;
+            gap: var(--space-5);
+            margin-bottom: var(--space-7);
+            padding-bottom: var(--space-6);
             border-bottom: 1px solid var(--border);
         }
 
         .back-btn {
             background: none;
-            border: none;
-            width: var(--touch-target);
-            height: var(--touch-target);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: var(--primary);
-            font-size: 1.5rem;
-            border-radius: 50%;
-            transition: background 0.2s;
-            flex-shrink: 0;
-        }
-
-        .back-btn:hover {
-            background: rgba(26, 115, 232, 0.1);
-        }
-
-        .detail-title {
-            flex: 1;
-        }
-
-        .detail-title h2 {
-            font-size: 1.25rem;
-            font-weight: 600;
-        }
-
-        .detail-title .industry-badge {
-            margin-top: var(--spacing-xs);
-            display: inline-block;
-        }
-
-        .detail-actions {
-            display: flex;
-            gap: var(--spacing-xs);
-        }
-
-        .action-btn {
-            background: var(--background);
             border: 1px solid var(--border);
             width: var(--touch-target);
             height: var(--touch-target);
@@ -570,143 +706,216 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            border-radius: var(--radius-md);
-            transition: all 0.2s;
+            color: var(--text-secondary);
             font-size: 1.25rem;
+            border-radius: 2px;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .back-btn:hover {
+            border-color: var(--burgundy);
+            color: var(--burgundy);
+        }
+
+        .detail-title-section {
+            flex: 1;
+        }
+
+        .detail-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 5vw, 2.5rem);
+            font-weight: 400;
+            color: var(--charcoal);
+            line-height: 1.1;
+            margin-bottom: var(--space-2);
+        }
+
+        .detail-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-4);
+            flex-wrap: wrap;
+        }
+
+        .detail-actions {
+            display: flex;
+            gap: var(--space-2);
+        }
+
+        .action-btn {
+            background: none;
+            border: 1px solid var(--border);
+            width: var(--touch-target);
+            height: var(--touch-target);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.2s;
+            font-size: 1.125rem;
+            color: var(--text-secondary);
         }
 
         .action-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
+            border-color: var(--burgundy);
+            color: var(--burgundy);
         }
 
         .action-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
+            background: var(--burgundy);
+            color: var(--cream);
+            border-color: var(--burgundy);
         }
 
-        /* Metrics Grid with Growth */
-        .metrics-grid {
+        /* Big Metrics */
+        .metrics-hero {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: var(--spacing-sm);
-            margin-bottom: var(--spacing-lg);
+            gap: var(--space-5);
+            margin-bottom: var(--space-7);
         }
 
-        .metric-card {
-            background: var(--background);
-            border-radius: var(--radius-md);
-            padding: var(--spacing-md);
-            text-align: center;
+        .metric-hero-card {
+            background: var(--cream-dark);
+            padding: var(--space-5);
+            position: relative;
         }
 
-        .metric-card .metric-value {
-            font-size: 1.5rem;
-            justify-content: center;
+        .metric-hero-value {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: var(--charcoal);
+            line-height: 1;
+            margin-bottom: var(--space-2);
+            display: flex;
+            align-items: baseline;
+            gap: var(--space-2);
         }
 
-        .growth-indicator {
+        .growth-badge {
+            font-family: var(--font-body);
             font-size: 0.75rem;
+            font-weight: 600;
+            padding: var(--space-1) var(--space-2);
+            border-radius: 2px;
+        }
+
+        .growth-badge.positive {
+            background: var(--sage-light);
+            color: var(--sage);
+        }
+
+        .growth-badge.negative {
+            background: var(--burgundy-pale);
+            color: var(--burgundy);
+        }
+
+        .metric-hero-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
             font-weight: 500;
-            padding: 2px 6px;
-            border-radius: var(--radius-sm);
-            margin-left: 4px;
-        }
-
-        .growth-indicator.positive {
-            background: rgba(52, 168, 83, 0.1);
-            color: var(--success);
-        }
-
-        .growth-indicator.negative {
-            background: rgba(234, 67, 53, 0.1);
-            color: var(--error);
         }
 
         /* Industry Comparison */
-        .industry-comparison {
-            background: var(--primary-light);
-            border-radius: var(--radius-md);
-            padding: var(--spacing-md);
-            margin-bottom: var(--spacing-lg);
+        .comparison-section {
+            background: var(--burgundy-pale);
+            padding: var(--space-5);
+            margin-bottom: var(--space-6);
         }
 
-        .industry-comparison h4 {
-            font-size: 0.875rem;
+        .comparison-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
             color: var(--text-secondary);
-            margin-bottom: var(--spacing-sm);
+            font-weight: 500;
+            margin-bottom: var(--space-4);
         }
 
-        .comparison-bars {
+        .comparison-rows {
             display: flex;
             flex-direction: column;
-            gap: var(--spacing-sm);
+            gap: var(--space-4);
         }
 
-        .comparison-bar-item {
-            display: flex;
+        .comparison-row {
+            display: grid;
+            grid-template-columns: 80px 1fr 60px;
             align-items: center;
-            gap: var(--spacing-sm);
+            gap: var(--space-3);
         }
 
-        .comparison-bar-label {
-            font-size: 0.75rem;
-            width: 70px;
+        .comparison-row-label {
+            font-size: 0.8125rem;
             color: var(--text-secondary);
         }
 
         .comparison-bar-track {
-            flex: 1;
-            height: 8px;
-            background: rgba(0,0,0,0.1);
-            border-radius: 4px;
-            overflow: hidden;
+            height: 6px;
+            background: rgba(139, 41, 66, 0.15);
+            border-radius: 3px;
             position: relative;
+            overflow: visible;
         }
 
         .comparison-bar-fill {
             height: 100%;
-            border-radius: 4px;
-            transition: width 0.5s ease-out;
+            background: var(--burgundy);
+            border-radius: 3px;
+            transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .comparison-bar-fill.customer {
-            background: var(--primary);
-        }
-
-        .comparison-bar-avg {
+        .comparison-bar-marker {
             position: absolute;
-            top: 0;
-            height: 100%;
+            top: -4px;
             width: 2px;
-            background: var(--text-primary);
+            height: 14px;
+            background: var(--charcoal);
+            border-radius: 1px;
         }
 
-        .comparison-bar-value {
-            font-size: 0.75rem;
-            font-weight: 600;
-            width: 50px;
+        .comparison-row-value {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: var(--charcoal);
             text-align: right;
+        }
+
+        .comparison-note {
+            font-size: 0.6875rem;
+            color: var(--text-muted);
+            margin-top: var(--space-3);
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .comparison-note::before {
+            content: '';
+            width: 12px;
+            height: 2px;
+            background: var(--charcoal);
         }
 
         /* Expandable Sections */
         .expandable-section {
             border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            margin-bottom: var(--spacing-md);
-            overflow: hidden;
+            margin-bottom: var(--space-4);
         }
 
         .expandable-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: var(--spacing-md);
-            background: var(--background);
+            padding: var(--space-4) var(--space-5);
             cursor: pointer;
             min-height: var(--touch-target);
             transition: background 0.2s;
+            background: var(--cream-dark);
         }
 
         .expandable-header:hover {
@@ -714,12 +923,16 @@
         }
 
         .expandable-header h4 {
-            font-size: 0.875rem;
-            font-weight: 600;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--charcoal);
         }
 
         .expand-icon {
-            transition: transform 0.3s;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .expandable-section.open .expand-icon {
@@ -727,17 +940,21 @@
         }
 
         .expandable-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease-out;
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .expandable-section.open .expandable-content {
-            max-height: 500px;
+            grid-template-rows: 1fr;
         }
 
         .expandable-inner {
-            padding: var(--spacing-md);
+            overflow: hidden;
+        }
+
+        .expandable-padding {
+            padding: var(--space-5);
         }
 
         .breakdown-list {
@@ -747,199 +964,236 @@
         .breakdown-item {
             display: flex;
             justify-content: space-between;
-            padding: var(--spacing-xs) 0;
+            padding: var(--space-3) 0;
             border-bottom: 1px solid var(--border);
+            font-size: 0.9375rem;
         }
 
         .breakdown-item:last-child {
             border-bottom: none;
         }
 
+        .breakdown-item span:first-child {
+            color: var(--text-secondary);
+        }
+
+        .breakdown-item span:last-child {
+            font-family: var(--font-display);
+            color: var(--charcoal);
+        }
+
+        /* Chart Controls */
         .chart-controls {
             display: flex;
-            gap: var(--spacing-xs);
-            margin-bottom: var(--spacing-md);
-            flex-wrap: wrap;
+            gap: var(--space-2);
+            margin-bottom: var(--space-4);
         }
 
         .chart-btn {
-            background: var(--background);
+            background: transparent;
             border: 1px solid var(--border);
-            padding: var(--spacing-xs) var(--spacing-md);
-            border-radius: var(--radius-md);
-            font-size: 0.875rem;
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            padding: var(--space-2) var(--space-4);
+            border-radius: 2px;
             cursor: pointer;
             min-height: var(--touch-target);
             transition: all 0.2s;
+            color: var(--text-secondary);
         }
 
         .chart-btn:hover {
-            border-color: var(--primary);
+            border-color: var(--burgundy);
         }
 
         .chart-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
+            background: var(--burgundy);
+            color: var(--cream);
+            border-color: var(--burgundy);
         }
 
         .chart-container {
             position: relative;
             height: 300px;
-            margin-top: var(--spacing-md);
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
         }
 
         .last-updated {
             text-align: center;
             font-size: 0.75rem;
-            color: var(--text-secondary);
-            margin-top: var(--spacing-md);
+            color: var(--text-muted);
+            margin-top: var(--space-6);
+            padding-top: var(--space-4);
+            border-top: 1px solid var(--border);
         }
 
         /* Comparison View */
         #comparison-view {
-            background: var(--surface);
-            border-radius: var(--radius-lg);
-            padding: var(--spacing-md);
-            box-shadow: var(--shadow);
+            animation: revealUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
-        .comparison-header {
+        .comparison-view-header {
             display: flex;
             align-items: center;
-            gap: var(--spacing-md);
-            margin-bottom: var(--spacing-lg);
-            padding-bottom: var(--spacing-md);
+            gap: var(--space-5);
+            margin-bottom: var(--space-6);
+            padding-bottom: var(--space-5);
             border-bottom: 1px solid var(--border);
             flex-wrap: wrap;
         }
 
-        .comparison-header h2 {
+        .comparison-view-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 400;
+            color: var(--charcoal);
             flex: 1;
-            font-size: 1.25rem;
-        }
-
-        .comparison-controls {
-            display: flex;
-            gap: var(--spacing-sm);
-            flex-wrap: wrap;
         }
 
         .toggle-btn {
-            background: var(--background);
+            background: transparent;
             border: 1px solid var(--border);
-            padding: var(--spacing-xs) var(--spacing-md);
-            border-radius: var(--radius-md);
-            font-size: 0.875rem;
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            padding: var(--space-2) var(--space-4);
+            border-radius: 2px;
             cursor: pointer;
             min-height: var(--touch-target);
             transition: all 0.2s;
+            color: var(--text-secondary);
         }
 
         .toggle-btn:hover {
-            border-color: var(--primary);
+            border-color: var(--burgundy);
         }
 
         .toggle-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
+            background: var(--burgundy);
+            color: var(--cream);
+            border-color: var(--burgundy);
         }
 
-        /* Customer Selection for Comparison */
-        .customer-select-section {
-            margin-bottom: var(--spacing-lg);
-            padding: var(--spacing-md);
-            background: var(--background);
-            border-radius: var(--radius-md);
+        /* Customer Selector */
+        .customer-selector {
+            margin-bottom: var(--space-6);
+            padding: var(--space-5);
+            background: var(--cream-dark);
         }
 
-        .customer-select-section h4 {
-            font-size: 0.875rem;
-            margin-bottom: var(--spacing-sm);
+        .selector-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: var(--space-3);
         }
 
         .customer-chips {
             display: flex;
             flex-wrap: wrap;
-            gap: var(--spacing-xs);
+            gap: var(--space-2);
         }
 
         .customer-chip {
-            background: var(--surface);
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
+            padding: var(--space-2) var(--space-3);
+            background: var(--cream);
             border: 1px solid var(--border);
-            padding: var(--spacing-xs) var(--spacing-sm);
-            border-radius: var(--radius-lg);
-            font-size: 0.75rem;
+            border-radius: 2px;
             cursor: pointer;
             transition: all 0.2s;
-            min-height: 32px;
+            min-height: 36px;
             display: flex;
             align-items: center;
         }
 
         .customer-chip:hover {
-            border-color: var(--primary);
+            border-color: var(--burgundy);
         }
 
         .customer-chip.selected {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
+            background: var(--burgundy);
+            color: var(--cream);
+            border-color: var(--burgundy);
         }
 
+        /* Stats Grid */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: var(--spacing-sm);
-            margin-bottom: var(--spacing-lg);
+            gap: var(--space-4);
+            margin-bottom: var(--space-7);
+        }
+
+        @media (min-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
         }
 
         .stat-card {
-            background: var(--background);
-            border-radius: var(--radius-md);
-            padding: var(--spacing-md);
+            background: var(--cream-dark);
+            padding: var(--space-5);
             text-align: center;
         }
 
-        .stat-card .stat-value {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: var(--primary);
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            color: var(--charcoal);
+            line-height: 1.1;
+            margin-bottom: var(--space-2);
         }
 
-        .stat-card .stat-label {
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            margin-top: 4px;
+        .stat-label {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
+        /* Chart Section */
         .chart-section {
-            margin-bottom: var(--spacing-lg);
+            margin-bottom: var(--space-7);
         }
 
-        .chart-section h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: var(--spacing-md);
-            color: var(--text-primary);
+        .chart-section-title {
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 400;
+            color: var(--charcoal);
+            margin-bottom: var(--space-4);
+            padding-bottom: var(--space-3);
+            border-bottom: 1px solid var(--border);
         }
 
         .comparison-chart-container {
             position: relative;
-            height: 250px;
+            height: 280px;
         }
 
         /* Heatmap */
         .heatmap-container {
             overflow-x: auto;
-            margin-bottom: var(--spacing-lg);
+            margin: 0 calc(var(--space-5) * -1);
+            padding: 0 var(--space-5);
         }
 
         .heatmap {
-            display: grid;
+            display: flex;
+            flex-direction: column;
             gap: 2px;
-            min-width: 100%;
+            min-width: max-content;
         }
 
         .heatmap-row {
@@ -948,51 +1202,55 @@
         }
 
         .heatmap-label {
-            font-size: 0.7rem;
-            padding: 4px;
-            width: 100px;
+            font-size: 0.75rem;
+            padding: var(--space-2) var(--space-3);
+            width: 140px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
             display: flex;
             align-items: center;
-        }
-
-        .heatmap-cell {
-            width: 60px;
-            height: 32px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.7rem;
-            font-weight: 500;
-            border-radius: 2px;
-            color: white;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
-        }
-
-        .heatmap-header {
-            font-size: 0.7rem;
-            padding: 4px;
-            text-align: center;
-            font-weight: 600;
             color: var(--text-secondary);
         }
 
-        /* Toast Notification */
+        .heatmap-cell {
+            width: 80px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: white;
+            font-family: var(--font-display);
+        }
+
+        .heatmap-header {
+            font-size: 0.6875rem;
+            padding: var(--space-2) var(--space-3);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-align: center;
+            width: 80px;
+        }
+
+        /* Toast */
         #toast {
             position: fixed;
-            bottom: var(--spacing-lg);
+            bottom: var(--space-6);
             left: 50%;
             transform: translateX(-50%) translateY(100px);
-            background: var(--text-primary);
-            color: white;
-            padding: var(--spacing-sm) var(--spacing-lg);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-lg);
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: var(--space-3) var(--space-5);
+            border-radius: 2px;
             z-index: 1000;
             opacity: 0;
-            transition: transform 0.3s, opacity 0.3s;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            font-size: 0.875rem;
+            font-weight: 500;
         }
 
         #toast.visible {
@@ -1005,44 +1263,948 @@
             display: none !important;
         }
 
-        /* Responsive */
-        @media (min-width: 600px) {
-            .customer-card {
-                width: calc(50% - var(--spacing-md) / 2);
+        /* Chat UI Styles */
+        .chat-fab {
+            position: fixed;
+            bottom: var(--space-6);
+            right: var(--space-5);
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--burgundy);
+            color: var(--cream);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(139, 41, 66, 0.3);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-body);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .chat-fab:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(139, 41, 66, 0.4);
+        }
+
+        .chat-fab:active {
+            transform: scale(0.98);
+        }
+
+        .chat-fab.hidden {
+            display: none !important;
+        }
+
+        .chat-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(45, 42, 38, 0.5);
+            z-index: 200;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .chat-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .chat-panel {
+            position: fixed;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 400px;
+            max-width: 100%;
+            background: var(--cream);
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .chat-panel.open {
+            transform: translateX(0);
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-4) var(--space-5);
+            background: var(--burgundy);
+            color: var(--cream);
+        }
+
+        .chat-header-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .chat-header-content .chat-subtitle {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-top: 2px;
+        }
+
+        .chat-header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+        }
+
+        .chat-clear-btn {
+            background: transparent;
+            border: none;
+            color: var(--cream);
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: var(--space-2);
+            line-height: 1;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .chat-clear-btn:hover {
+            opacity: 1;
+        }
+
+        .chat-close-btn {
+            background: transparent;
+            border: none;
+            color: var(--cream);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: var(--space-2);
+            line-height: 1;
+            opacity: 0.8;
+            transition: opacity 0.2s;
+        }
+
+        .chat-close-btn:hover {
+            opacity: 1;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--space-4);
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-3);
+        }
+
+        .chat-message {
+            max-width: 85%;
+            padding: var(--space-3) var(--space-4);
+            border-radius: 12px;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .chat-message.user {
+            align-self: flex-end;
+            background: var(--burgundy);
+            color: var(--cream);
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.assistant {
+            align-self: flex-start;
+            background: var(--cream-dark);
+            color: var(--charcoal);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-message.assistant p {
+            margin: 0 0 var(--space-2);
+        }
+
+        .chat-message.assistant p:last-child {
+            margin-bottom: 0;
+        }
+
+        .chat-message.assistant ul,
+        .chat-message.assistant ol {
+            margin: var(--space-2) 0;
+            padding-left: var(--space-5);
+        }
+
+        .chat-message.assistant li {
+            margin-bottom: var(--space-1);
+        }
+
+        .chat-typing {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: var(--space-3) var(--space-4);
+            background: var(--cream-dark);
+            border-radius: 12px;
+            border-bottom-left-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .chat-typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: chat-typing-bounce 1.4s infinite ease-in-out both;
+        }
+
+        .chat-typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .chat-typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        .chat-typing-dot:nth-child(3) { animation-delay: 0s; }
+
+        @keyframes chat-typing-bounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        .chat-suggested {
+            padding: 0 var(--space-4) var(--space-4);
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-2);
+        }
+
+        .chat-suggested-btn {
+            background: var(--burgundy-pale);
+            border: 1px solid var(--burgundy);
+            color: var(--burgundy);
+            padding: var(--space-2) var(--space-3);
+            border-radius: 16px;
+            font-size: 0.75rem;
+            font-family: var(--font-body);
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .chat-suggested-btn:hover {
+            background: var(--burgundy);
+            color: var(--cream);
+        }
+
+        .chat-suggested-btn:active {
+            transform: scale(0.98);
+        }
+
+        .chat-input-container {
+            padding: var(--space-4);
+            background: var(--cream);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: var(--space-3);
+            align-items: flex-end;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: var(--space-3);
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            resize: none;
+            max-height: 120px;
+            line-height: 1.4;
+            background: white;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--burgundy);
+        }
+
+        .chat-send-btn {
+            background: var(--burgundy);
+            border: none;
+            color: var(--cream);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, transform 0.1s;
+            flex-shrink: 0;
+        }
+
+        .chat-send-btn:hover:not(:disabled) {
+            background: var(--burgundy-light);
+        }
+
+        .chat-send-btn:active:not(:disabled) {
+            transform: scale(0.95);
+        }
+
+        .chat-send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .chat-send-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .chat-empty {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: var(--space-6);
+            color: var(--text-secondary);
+        }
+
+        .chat-empty-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-4);
+            opacity: 0.5;
+        }
+
+        .chat-empty h4 {
+            font-family: var(--font-display);
+            font-size: 1.125rem;
+            color: var(--charcoal);
+            margin-bottom: var(--space-2);
+        }
+
+        .chat-empty p {
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 480px) {
+            .chat-panel {
+                width: 100%;
             }
 
-            .stats-grid {
-                grid-template-columns: repeat(4, 1fr);
-            }
-
-            .skeleton-card {
-                width: calc(50% - var(--spacing-md) / 2);
+            .chat-fab {
+                bottom: var(--space-5);
+                right: var(--space-4);
             }
         }
 
-        @media (min-width: 900px) {
-            .customer-card {
-                width: calc(33.333% - var(--spacing-md) * 2 / 3);
+        /* Responsive Metrics */
+        @media (max-width: 640px) {
+            .metrics-hero {
+                grid-template-columns: 1fr;
+                gap: var(--space-3);
             }
 
-            .chart-container,
-            .comparison-chart-container {
-                height: 350px;
+            .detail-header {
+                flex-direction: column;
+                align-items: flex-start;
             }
 
-            .skeleton-card {
-                width: calc(33.333% - var(--spacing-md) * 2 / 3);
+            .detail-actions {
+                width: 100%;
+                justify-content: flex-start;
             }
+
+            .comparison-row {
+                grid-template-columns: 60px 1fr 50px;
+            }
+        }
+
+        /* ========================================
+           DRAGON THEME STYLES
+           ======================================== */
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            bottom: var(--space-6);
+            left: var(--space-5);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: var(--space-2);
+            background: var(--charcoal);
+            color: var(--cream);
+            border: none;
+            padding: var(--space-3) var(--space-4);
+            border-radius: 100px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .theme-toggle:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .theme-toggle-icon {
+            font-size: 1.25rem;
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .theme-toggle:hover .theme-toggle-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        [data-theme="dragon"] .theme-toggle {
+            background: var(--dragon-fire);
+            color: #0D0A14;
+            box-shadow: 0 4px 20px var(--dragon-glow);
+        }
+
+        [data-theme="dragon"] .theme-toggle:hover {
+            box-shadow: 0 6px 30px var(--dragon-glow);
+        }
+
+        /* Dragon Background Elements */
+        .dragon-bg {
+            display: none;
+        }
+
+        [data-theme="dragon"] .dragon-bg {
+            display: block;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        /* Animated Dragon SVGs */
+        .dragon-svg {
+            position: absolute;
+            opacity: 0.08;
+            filter: drop-shadow(0 0 20px var(--dragon-ember));
+        }
+
+        .dragon-svg.top-left {
+            top: -5%;
+            left: -5%;
+            width: 40%;
+            animation: dragonFloat 20s ease-in-out infinite;
+        }
+
+        .dragon-svg.bottom-right {
+            bottom: -10%;
+            right: -10%;
+            width: 50%;
+            transform: scaleX(-1);
+            animation: dragonFloat 25s ease-in-out infinite reverse;
+        }
+
+        .dragon-svg.center {
+            top: 50%;
+            left: 50%;
+            width: 60%;
+            transform: translate(-50%, -50%);
+            opacity: 0.03;
+            animation: dragonPulse 15s ease-in-out infinite;
+        }
+
+        @keyframes dragonFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(2deg); }
+            50% { transform: translateY(10px) rotate(-1deg); }
+            75% { transform: translateY(-10px) rotate(1deg); }
+        }
+
+        @keyframes dragonPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.03;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+                opacity: 0.05;
+            }
+        }
+
+        /* Ember Particles */
+        .ember-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+            display: none;
+        }
+
+        [data-theme="dragon"] .ember-container {
+            display: block;
+        }
+
+        .ember {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            opacity: 0;
+            box-shadow: 0 0 6px var(--gold), 0 0 12px var(--dragon-ember);
+        }
+
+        @keyframes emberRise {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0.5);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(0) rotate(720deg);
+            }
+        }
+
+        /* Dragon Scale Pattern Overlay */
+        [data-theme="dragon"] body::before {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 0C13.43 0 0 13.43 0 30c0-10 10-20 30-20s30 10 30 20C60 13.43 46.57 0 30 0z' fill='%23FF6B35' fill-opacity='0.03'/%3E%3C/svg%3E");
+            background-size: 60px 30px;
+            opacity: 1;
+        }
+
+        /* Dragon Theme Header */
+        [data-theme="dragon"] #app-header {
+            background: linear-gradient(180deg, #1A1525 0%, #0D0A14 100%);
+            border-bottom: 2px solid;
+            border-image: var(--dragon-fire) 1;
+        }
+
+        [data-theme="dragon"] .brand h1 {
+            background: var(--dragon-fire);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            letter-spacing: 0.05em;
+        }
+
+        [data-theme="dragon"] .brand-tag {
+            background: var(--dragon-fire);
+            color: #0D0A14;
+            font-weight: 700;
+            animation: tagGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes tagGlow {
+            from { box-shadow: 0 0 5px var(--dragon-glow); }
+            to { box-shadow: 0 0 15px var(--dragon-glow), 0 0 30px rgba(255, 215, 0, 0.3); }
+        }
+
+        /* Dragon Cards */
+        [data-theme="dragon"] .customer-card {
+            background: linear-gradient(145deg, #1A1525 0%, #0D0A14 100%);
+            border: 1px solid #2D2438;
+            position: relative;
+            overflow: visible;
+        }
+
+        [data-theme="dragon"] .customer-card::before {
+            background: var(--dragon-fire);
+            width: 4px;
+        }
+
+        [data-theme="dragon"] .customer-card::after {
+            content: '';
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, transparent 0%, var(--dragon-ember) 50%, transparent 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        [data-theme="dragon"] .customer-card:hover::after {
+            opacity: 1;
+        }
+
+        [data-theme="dragon"] .customer-card:hover {
+            border-color: var(--dragon-ember);
+            box-shadow: 0 8px 32px rgba(255, 71, 87, 0.2), 0 0 60px rgba(255, 107, 53, 0.1);
+            transform: translateY(-4px);
+        }
+
+        [data-theme="dragon"] .customer-name {
+            color: var(--gold);
+        }
+
+        [data-theme="dragon"] .metric-value {
+            background: var(--dragon-fire);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        [data-theme="dragon"] .metric-bar-fill.pages {
+            background: linear-gradient(90deg, #FF6B35, #FF4757);
+        }
+        [data-theme="dragon"] .metric-bar-fill.assets {
+            background: linear-gradient(90deg, #9B59B6, #8E44AD);
+        }
+        [data-theme="dragon"] .metric-bar-fill.fragments {
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+        }
+
+        /* Dragon Favorite Button */
+        [data-theme="dragon"] .favorite-btn {
+            color: #4A3F55;
+        }
+
+        [data-theme="dragon"] .favorite-btn:hover {
+            color: var(--gold);
+            filter: drop-shadow(0 0 8px var(--gold));
+        }
+
+        [data-theme="dragon"] .favorite-btn.active {
+            color: var(--gold);
+            filter: drop-shadow(0 0 12px var(--gold));
+            animation: starPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes starPulse {
+            0%, 100% { filter: drop-shadow(0 0 8px var(--gold)); }
+            50% { filter: drop-shadow(0 0 16px var(--gold)) drop-shadow(0 0 24px rgba(255, 215, 0, 0.5)); }
+        }
+
+        /* Dragon Buttons */
+        [data-theme="dragon"] .btn-primary {
+            background: var(--dragon-fire);
+            border: none;
+            color: #0D0A14;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="dragon"] .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+
+        [data-theme="dragon"] .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        [data-theme="dragon"] .btn-ghost {
+            border-color: #3D3048;
+            color: var(--gold-light);
+        }
+
+        [data-theme="dragon"] .btn-ghost:hover {
+            border-color: var(--dragon-ember);
+            background: rgba(255, 71, 87, 0.1);
+            color: var(--gold);
+        }
+
+        /* Dragon Search */
+        [data-theme="dragon"] #search-input {
+            background: #1A1525;
+            border-color: #2D2438;
+            color: var(--text-primary);
+        }
+
+        [data-theme="dragon"] #search-input:focus {
+            border-color: var(--dragon-ember);
+            box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.2), 0 0 20px rgba(255, 107, 53, 0.1);
+        }
+
+        [data-theme="dragon"] #search-input::placeholder {
+            color: #5A4A6A;
+        }
+
+        /* Dragon Filter Selects */
+        [data-theme="dragon"] .filter-select,
+        [data-theme="dragon"] .filter-input {
+            background: #1A1525;
+            border-color: #2D2438;
+            color: var(--text-primary);
+        }
+
+        [data-theme="dragon"] .filter-select:focus,
+        [data-theme="dragon"] .filter-input:focus {
+            border-color: var(--dragon-ember);
+        }
+
+        /* Dragon Section Headers */
+        [data-theme="dragon"] .section-title {
+            background: var(--dragon-fire);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        [data-theme="dragon"] .section-header {
+            border-bottom-color: #2D2438;
+            position: relative;
+        }
+
+        [data-theme="dragon"] .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--dragon-fire);
+        }
+
+        /* Dragon Detail View */
+        [data-theme="dragon"] .metric-hero-card {
+            background: linear-gradient(145deg, #1A1525 0%, #0D0A14 100%);
+            border: 1px solid #2D2438;
+        }
+
+        [data-theme="dragon"] .metric-hero-value {
+            background: var(--dragon-fire);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        [data-theme="dragon"] .comparison-section {
+            background: linear-gradient(145deg, #2D1F2E 0%, #1A1525 100%);
+            border: 1px solid #3D3048;
+        }
+
+        [data-theme="dragon"] .comparison-bar-fill {
+            background: var(--dragon-fire);
+        }
+
+        [data-theme="dragon"] .comparison-bar-track {
+            background: rgba(255, 107, 53, 0.15);
+        }
+
+        /* Dragon Expandable Sections */
+        [data-theme="dragon"] .expandable-section {
+            border-color: #2D2438;
+        }
+
+        [data-theme="dragon"] .expandable-header {
+            background: linear-gradient(145deg, #1A1525 0%, #151020 100%);
+        }
+
+        [data-theme="dragon"] .expandable-header:hover {
+            background: #2D1F2E;
+        }
+
+        /* Dragon Chart Controls */
+        [data-theme="dragon"] .chart-btn.active {
+            background: var(--dragon-fire);
+            color: #0D0A14;
+            border-color: transparent;
+        }
+
+        /* Dragon Toast */
+        [data-theme="dragon"] #toast {
+            background: var(--dragon-fire);
+            color: #0D0A14;
+            font-weight: 600;
+        }
+
+        /* Dragon Chat */
+        [data-theme="dragon"] .chat-fab {
+            background: var(--dragon-fire);
+            color: #0D0A14;
+            box-shadow: 0 4px 20px var(--dragon-glow);
+        }
+
+        [data-theme="dragon"] .chat-fab:hover {
+            box-shadow: 0 6px 30px var(--dragon-glow);
+        }
+
+        [data-theme="dragon"] .chat-header {
+            background: linear-gradient(135deg, #1A1525 0%, #2D1F2E 100%);
+            border-bottom: 2px solid;
+            border-image: var(--dragon-fire) 1;
+        }
+
+        [data-theme="dragon"] .chat-panel {
+            background: #0D0A14;
+            box-shadow: -4px 0 40px rgba(255, 71, 87, 0.2);
+        }
+
+        [data-theme="dragon"] .chat-message.user {
+            background: var(--dragon-fire);
+            color: #0D0A14;
+        }
+
+        [data-theme="dragon"] .chat-message.assistant {
+            background: #1A1525;
+            border: 1px solid #2D2438;
+        }
+
+        [data-theme="dragon"] .chat-suggested-btn {
+            background: rgba(255, 107, 53, 0.1);
+            border-color: var(--dragon-ember);
+            color: var(--gold);
+        }
+
+        [data-theme="dragon"] .chat-suggested-btn:hover {
+            background: var(--dragon-fire);
+            color: #0D0A14;
+        }
+
+        [data-theme="dragon"] .chat-input {
+            background: #1A1525;
+            border-color: #2D2438;
+            color: var(--text-primary);
+        }
+
+        [data-theme="dragon"] .chat-input:focus {
+            border-color: var(--dragon-ember);
+        }
+
+        [data-theme="dragon"] .chat-send-btn {
+            background: var(--dragon-fire);
+            color: #0D0A14;
+        }
+
+        /* Dragon Pagination */
+        [data-theme="dragon"] .pagination-btn {
+            border-color: #2D2438;
+            color: var(--gold-light);
+        }
+
+        [data-theme="dragon"] .pagination-btn:hover:not(:disabled) {
+            border-color: var(--dragon-ember);
+            color: var(--gold);
+            background: rgba(255, 71, 87, 0.1);
+        }
+
+        /* Dragon Skeleton */
+        [data-theme="dragon"] .skeleton {
+            background: linear-gradient(90deg, #1A1525 25%, #2D1F2E 50%, #1A1525 75%);
+            background-size: 200% 100%;
+        }
+
+        [data-theme="dragon"] .skeleton-card {
+            background: linear-gradient(145deg, #1A1525 0%, #0D0A14 100%);
+            border-color: #2D2438;
+        }
+
+        /* Dragon Heatmap */
+        [data-theme="dragon"] .heatmap-cell {
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Dragon Stats */
+        [data-theme="dragon"] .stat-card {
+            background: linear-gradient(145deg, #1A1525 0%, #0D0A14 100%);
+            border: 1px solid #2D2438;
+        }
+
+        [data-theme="dragon"] .stat-value {
+            background: var(--dragon-fire);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Dragon Customer Chips */
+        [data-theme="dragon"] .customer-chip {
+            background: #1A1525;
+            border-color: #2D2438;
+        }
+
+        [data-theme="dragon"] .customer-chip:hover {
+            border-color: var(--dragon-ember);
+        }
+
+        [data-theme="dragon"] .customer-chip.selected {
+            background: var(--dragon-fire);
+            color: #0D0A14;
+            border-color: transparent;
+        }
+
+        /* Dragon Customer Selector */
+        [data-theme="dragon"] .customer-selector {
+            background: linear-gradient(145deg, #1A1525 0%, #0D0A14 100%);
+            border: 1px solid #2D2438;
+        }
+
+        /* Theme transition for smooth switching */
+        html, body, #app, #app-header, .customer-card, .btn, #search-input,
+        .filter-select, .filter-input, .metric-hero-card, .expandable-section,
+        .stat-card, .customer-chip, #toast, .chat-panel, .chat-header {
+            transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
         }
     </style>
 </head>
 <body>
+    <!-- Dragon Theme Background Elements -->
+    <div class="dragon-bg">
+        <!-- Top Left Dragon -->
+        <svg class="dragon-svg top-left" viewBox="0 0 400 400" fill="currentColor">
+            <path d="M200 50c-20 0-40 15-50 35-15-10-35-5-45 10-5 10-5 25 5 35l-20 20c-15 15-20 40-10 60 5 10 15 20 25 25-5 15 0 35 15 45 10 10 25 15 40 10 10 20 30 35 55 35s45-15 55-35c15 5 30 0 40-10 15-10 20-30 15-45 10-5 20-15 25-25 10-20 5-45-10-60l-20-20c10-10 10-25 5-35-10-15-30-20-45-10-10-20-30-35-50-35zm-30 80c10-5 25 0 30 10 5-10 20-15 30-10 15 5 20 25 10 35l-40 50-40-50c-10-10-5-30 10-35zm30 70l50 60c10 15 5 35-10 45-10 5-20 5-30-5l-10-10-10 10c-10 10-20 10-30 5-15-10-20-30-10-45l50-60z"/>
+            <circle cx="170" cy="120" r="8" fill="#FFD700"/>
+            <circle cx="230" cy="120" r="8" fill="#FFD700"/>
+        </svg>
+        <!-- Bottom Right Dragon -->
+        <svg class="dragon-svg bottom-right" viewBox="0 0 500 500" fill="currentColor">
+            <path d="M250 80c-30 0-55 20-70 45-10 0-20 5-25 15-10 15-5 35 10 45 0 5-5 15-5 25 0 30 15 55 40 70l-30 100c-5 15 5 30 20 35 10 5 25 0 30-10l25-60 25 60c5 10 20 15 30 10 15-5 25-20 20-35l-30-100c25-15 40-40 40-70 0-10-5-20-5-25 15-10 20-30 10-45-5-10-15-15-25-15-15-25-40-45-70-45zm-50 90c10 0 20 10 20 20s-10 20-20 20-20-10-20-20 10-20 20-20zm100 0c10 0 20 10 20 20s-10 20-20 20-20-10-20-20 10-20 20-20zm-50 50c25 0 45 10 45 25 0 10-10 20-25 25v20c0 10-10 15-20 15s-20-5-20-15v-20c-15-5-25-15-25-25 0-15 20-25 45-25z"/>
+            <ellipse cx="200" cy="170" rx="12" ry="15" fill="#FF6B35"/>
+            <ellipse cx="300" cy="170" rx="12" ry="15" fill="#FF6B35"/>
+        </svg>
+        <!-- Center Dragon Watermark -->
+        <svg class="dragon-svg center" viewBox="0 0 600 600" fill="currentColor">
+            <path d="M300 100c-50 0-95 30-115 75-25-15-60-10-80 15-15 20-15 50 5 70l-35 35c-25 30-35 75-15 110 10 20 30 40 50 50-10 30 0 65 25 85 20 15 50 25 75 15 20 40 60 65 100 65s80-25 100-65c25 10 55 0 75-15 25-20 35-55 25-85 20-10 40-30 50-50 20-35 10-80-15-110l-35-35c20-20 20-50 5-70-20-25-55-30-80-15-20-45-65-75-115-75zm-50 130c20-10 45 0 55 20 10-20 35-30 55-20 25 10 35 40 20 65l-75 95-75-95c-15-25-5-55 20-65zm50 120l90 110c20 25 10 65-20 85-15 10-35 10-50-5l-20-25-20 25c-15 15-35 15-50 5-30-20-40-60-20-85l90-110z"/>
+            <circle cx="250" cy="220" r="15" fill="#FFD700"/>
+            <circle cx="350" cy="220" r="15" fill="#FFD700"/>
+            <path d="M300 280l-20 30 20 10 20-10-20-30z" fill="#FF4757"/>
+        </svg>
+    </div>
+
+    <!-- Ember Particles Container -->
+    <div class="ember-container" id="ember-container"></div>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()">
+        <span class="theme-toggle-icon" id="theme-icon">🏰</span>
+        <span id="theme-label">Classic</span>
+    </button>
+
     <div id="app">
         <header id="app-header">
-            <h1>Know Your Customers</h1>
-            <div class="header-actions">
-                <button class="header-btn" onclick="exportToCSV()">Export CSV</button>
-                <button class="header-btn" onclick="showComparisonView()">Compare</button>
+            <div class="header-inner">
+                <div class="brand">
+                    <h1>Know Your Customers</h1>
+                    <span class="brand-tag">Dragon Dens</span>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-ghost" onclick="exportToCSV()">Export</button>
+                    <button class="btn btn-ghost" onclick="addNewCustomer()">+ Add</button>
+                    <button class="btn btn-primary" onclick="showComparisonView()">Compare</button>
+                </div>
             </div>
         </header>
         <div id="pull-indicator">
@@ -1052,28 +2214,35 @@
         <main id="main-content">
             <section id="filter-section">
                 <div class="search-container">
-                    <input type="text" id="search-input" placeholder="Search by name, ID, or industry..." aria-label="Search customers">
+                    <input type="text" id="search-input" placeholder="Search customers by name, ID, or industry..." aria-label="Search customers">
                     <button id="search-clear" class="hidden" onclick="clearSearch()" aria-label="Clear search">×</button>
                 </div>
                 <div class="filter-row">
-                    <span class="filter-label">Sort:</span>
-                    <select id="sort-select" class="filter-select" onchange="applyFilters()">
-                        <option value="name-asc">Name (A-Z)</option>
-                        <option value="name-desc">Name (Z-A)</option>
-                        <option value="pages-desc">Pages (High-Low)</option>
-                        <option value="assets-desc">Assets (High-Low)</option>
-                        <option value="total-desc">Total Content (High-Low)</option>
-                        <option value="updated-desc">Recently Updated</option>
-                        <option value="updated-asc">Oldest Updated</option>
-                    </select>
-                    <span class="filter-label">Industry:</span>
-                    <select id="industry-filter" class="filter-select" onchange="applyFilters()">
-                        <option value="">All Industries</option>
-                    </select>
-                    <span class="filter-label">From:</span>
-                    <input type="date" id="date-from" class="filter-input" onchange="applyFilters()">
-                    <span class="filter-label">To:</span>
-                    <input type="date" id="date-to" class="filter-input" onchange="applyFilters()">
+                    <div class="filter-group">
+                        <span class="filter-label">Sort</span>
+                        <select id="sort-select" class="filter-select" onchange="applyFilters()">
+                            <option value="name-asc">Name A–Z</option>
+                            <option value="name-desc">Name Z–A</option>
+                            <option value="pages-desc">Pages ↓</option>
+                            <option value="assets-desc">Assets ↓</option>
+                            <option value="total-desc">Total ↓</option>
+                            <option value="updated-desc">Recent</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">Industry</span>
+                        <select id="industry-filter" class="filter-select" onchange="applyFilters()">
+                            <option value="">All</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">From</span>
+                        <input type="date" id="date-from" class="filter-input" onchange="applyFilters()">
+                    </div>
+                    <div class="filter-group">
+                        <span class="filter-label">To</span>
+                        <input type="date" id="date-to" class="filter-input" onchange="applyFilters()">
+                    </div>
                 </div>
             </section>
             <section id="customer-list"></section>
@@ -1082,10 +2251,54 @@
             <section id="comparison-view" class="hidden"></section>
         </main>
     </div>
+
+    <!-- Chat UI -->
+    <button id="chat-fab" class="chat-fab hidden" onclick="openChat()">Ask AI</button>
+    <div id="chat-overlay" class="chat-overlay"></div>
+    <div id="chat-panel" class="chat-panel">
+        <div class="chat-header">
+            <div class="chat-header-content">
+                <h3>AI Assistant</h3>
+                <div class="chat-subtitle" id="chat-customer-name"></div>
+            </div>
+            <div class="chat-header-actions">
+                <button class="chat-clear-btn" onclick="clearChatHistory()" aria-label="Clear chat" title="Clear chat">↺</button>
+                <button class="chat-close-btn" onclick="closeChat()" aria-label="Close chat">&times;</button>
+            </div>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="chat-empty">
+                <div class="chat-empty-icon">💬</div>
+                <h4>Ask about this customer</h4>
+                <p>I can help you understand metrics, trends, and comparisons for this customer's data.</p>
+            </div>
+        </div>
+        <div class="chat-suggested" id="chat-suggested"></div>
+        <div class="chat-input-container">
+            <textarea
+                class="chat-input"
+                id="chat-input"
+                placeholder="Ask about this customer..."
+                rows="1"
+                onkeydown="handleChatKeydown(event)"
+            ></textarea>
+            <button class="chat-send-btn" id="chat-send-btn" onclick="sendChatMessage()" aria-label="Send message">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 2L11 13M22 2L15 22L11 13L2 9L22 2Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
     <div id="toast"></div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script>
-        // Generate historical data for sparklines and time series
+        // Chart.js defaults
+        Chart.defaults.font.family = "'DM Sans', -apple-system, sans-serif";
+        Chart.defaults.color = '#6B6560';
+        Chart.defaults.borderColor = '#E5E0DA';
+
+        // Generate historical data
         function generateHistoricalData(baseValue, months = 6) {
             const data = [];
             let value = baseValue * 0.7;
@@ -1097,8 +2310,8 @@
             return data;
         }
 
-        // Mock Data with historical data
-        const CUSTOMERS = [
+        // Default Mock Data
+        const DEFAULT_CUSTOMERS = [
             { customerId: "CUST-001", customerName: "Acme Corporation", industry: "Retail", totalPages: 1250, totalAssets: 8450, contentFragments: 320, lastUpdated: "2025-12-15T10:30:00Z" },
             { customerId: "CUST-002", customerName: "MediCare Health Systems", industry: "Healthcare", totalPages: 890, totalAssets: 3200, contentFragments: 145, lastUpdated: "2025-12-14T14:22:00Z" },
             { customerId: "CUST-003", customerName: "Global Finance Group", industry: "Finance", totalPages: 2100, totalAssets: 12000, contentFragments: 580, lastUpdated: "2025-12-16T09:15:00Z" },
@@ -1109,27 +2322,102 @@
             { customerId: "CUST-008", customerName: "AutoDrive Motors", industry: "Automotive", totalPages: 1100, totalAssets: 7800, contentFragments: 290, lastUpdated: "2025-12-16T07:45:00Z" },
             { customerId: "CUST-009", customerName: "CloudScale Technologies", industry: "Technology", totalPages: 1800, totalAssets: 9500, contentFragments: 420, lastUpdated: "2025-12-15T15:30:00Z" },
             { customerId: "CUST-010", customerName: "Premier Insurance Co", industry: "Finance", totalPages: 670, totalAssets: 2900, contentFragments: 130, lastUpdated: "2025-12-13T10:15:00Z" }
-        ].map(c => ({
-            ...c,
-            history: {
-                pages: generateHistoricalData(c.totalPages),
-                assets: generateHistoricalData(c.totalAssets),
-                fragments: generateHistoricalData(c.contentFragments)
-            },
-            growth: {
-                pages: Math.round((Math.random() - 0.3) * 30),
-                assets: Math.round((Math.random() - 0.3) * 25),
-                fragments: Math.round((Math.random() - 0.3) * 20)
-            }
-        }));
+        ];
 
-        // Application State
+        // Random data generators for new customers
+        const COMPANY_PREFIXES = ['Alpha', 'Beta', 'Delta', 'Omega', 'Nova', 'Peak', 'Summit', 'Apex', 'Prime', 'Elite', 'Core', 'Nexus', 'Vertex', 'Zenith', 'Vanguard'];
+        const COMPANY_SUFFIXES = ['Solutions', 'Technologies', 'Industries', 'Group', 'Corp', 'Systems', 'Dynamics', 'Ventures', 'Partners', 'Holdings', 'Labs', 'Works', 'Digital', 'Global', 'International'];
+        const INDUSTRIES = ['Retail', 'Healthcare', 'Finance', 'Technology', 'Education', 'Energy', 'Automotive', 'Manufacturing', 'Media', 'Real Estate'];
+
+        function enrichCustomer(c) {
+            return {
+                ...c,
+                history: {
+                    pages: generateHistoricalData(c.totalPages),
+                    assets: generateHistoricalData(c.totalAssets),
+                    fragments: generateHistoricalData(c.contentFragments)
+                },
+                growth: {
+                    pages: Math.round((Math.random() - 0.3) * 30),
+                    assets: Math.round((Math.random() - 0.3) * 25),
+                    fragments: Math.round((Math.random() - 0.3) * 20)
+                }
+            };
+        }
+
+        function generateNewCustomer(existingCustomers) {
+            const maxId = existingCustomers.reduce((max, c) => {
+                const num = parseInt(c.customerId.replace('CUST-', ''));
+                return num > max ? num : max;
+            }, 0);
+            const newId = `CUST-${String(maxId + 1).padStart(3, '0')}`;
+
+            const prefix = COMPANY_PREFIXES[Math.floor(Math.random() * COMPANY_PREFIXES.length)];
+            const suffix = COMPANY_SUFFIXES[Math.floor(Math.random() * COMPANY_SUFFIXES.length)];
+            const name = `${prefix} ${suffix}`;
+
+            const industry = INDUSTRIES[Math.floor(Math.random() * INDUSTRIES.length)];
+
+            const totalPages = Math.round(200 + Math.random() * 2000);
+            const totalAssets = Math.round(1000 + Math.random() * 12000);
+            const contentFragments = Math.round(50 + Math.random() * 500);
+
+            return {
+                customerId: newId,
+                customerName: name,
+                industry: industry,
+                totalPages: totalPages,
+                totalAssets: totalAssets,
+                contentFragments: contentFragments,
+                lastUpdated: new Date().toISOString()
+            };
+        }
+
+        function saveCustomersToStorage(customers) {
+            const baseData = customers.map(c => ({
+                customerId: c.customerId,
+                customerName: c.customerName,
+                industry: c.industry,
+                totalPages: c.totalPages,
+                totalAssets: c.totalAssets,
+                contentFragments: c.contentFragments,
+                lastUpdated: c.lastUpdated
+            }));
+            localStorage.setItem('kyc-customers', JSON.stringify(baseData));
+        }
+
+        function loadCustomersFromStorage() {
+            const stored = localStorage.getItem('kyc-customers');
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    return parsed.map(enrichCustomer);
+                } catch (e) {
+                    console.error('Failed to parse stored customers', e);
+                }
+            }
+            return DEFAULT_CUSTOMERS.map(enrichCustomer);
+        }
+
+        function addNewCustomer() {
+            const newCustomer = generateNewCustomer(state.customers);
+            const enrichedCustomer = enrichCustomer(newCustomer);
+            state.customers.unshift(enrichedCustomer);
+            saveCustomersToStorage(state.customers);
+            initIndustryFilter();
+            applyFilters();
+            showToast(`Added ${newCustomer.customerName}`);
+        }
+
+        // Load customers from storage or defaults
+        const CUSTOMERS = loadCustomersFromStorage();
+
+        // State
         const state = {
             customers: [...CUSTOMERS],
             filteredCustomers: [...CUSTOMERS],
             selectedCustomer: null,
             currentView: 'list',
-            currentChart: null,
             charts: [],
             chartType: 'bar',
             favorites: JSON.parse(localStorage.getItem('kyc-favorites') || '[]'),
@@ -1141,8 +2429,15 @@
             dateTo: '',
             searchQuery: '',
             selectedForComparison: [],
-            showPercentages: false
+            showPercentages: false,
+            chatOpen: false,
+            chatMessages: [],
+            chatLoading: false
         };
+
+        // Chat API URL (Cloudflare Worker)
+        // For local dev: http://localhost:8787 | For production: https://oneaem.workers.dev
+        const CHAT_API_URL = 'http://localhost:8787';
 
         // DOM Elements
         const searchInput = document.getElementById('search-input');
@@ -1155,18 +2450,18 @@
         const pullIndicator = document.getElementById('pull-indicator');
         const toast = document.getElementById('toast');
         const sortSelect = document.getElementById('sort-select');
-        const industryFilter = document.getElementById('industry-filter');
+        const industryFilterEl = document.getElementById('industry-filter');
         const dateFrom = document.getElementById('date-from');
         const dateTo = document.getElementById('date-to');
 
-        // Initialize industry filter options
+        // Initialize
         function initIndustryFilter() {
-            const industries = [...new Set(CUSTOMERS.map(c => c.industry))].sort();
-            industryFilter.innerHTML = '<option value="">All Industries</option>' +
+            const industries = [...new Set(state.customers.map(c => c.industry))].sort();
+            industryFilterEl.innerHTML = '<option value="">All</option>' +
                 industries.map(i => `<option value="${i}">${i}</option>`).join('');
         }
 
-        // Utility Functions
+        // Utilities
         function formatNumber(num) {
             return num.toLocaleString('en-US');
         }
@@ -1208,7 +2503,11 @@
                 showToast('Added to favorites');
             }
             localStorage.setItem('kyc-favorites', JSON.stringify(state.favorites));
-            renderCustomerList(getPaginatedCustomers());
+            if (state.currentView === 'list') {
+                renderCustomerList(getPaginatedCustomers());
+            } else if (state.currentView === 'detail' && state.selectedCustomer) {
+                renderCustomerMetrics(state.selectedCustomer);
+            }
         }
 
         function isFavorite(customerId) {
@@ -1235,20 +2534,19 @@
             a.download = 'customers-export.csv';
             a.click();
             URL.revokeObjectURL(url);
-            showToast('CSV exported successfully');
+            showToast('CSV exported');
         }
 
-        // Filtering and Sorting
+        // Filtering
         function applyFilters() {
             state.sortBy = sortSelect.value;
-            state.industryFilter = industryFilter.value;
+            state.industryFilter = industryFilterEl.value;
             state.dateFrom = dateFrom.value;
             state.dateTo = dateTo.value;
             state.currentPage = 1;
 
             let filtered = [...state.customers];
 
-            // Search filter
             if (state.searchQuery) {
                 const q = state.searchQuery.toLowerCase();
                 filtered = filtered.filter(c =>
@@ -1258,12 +2556,10 @@
                 );
             }
 
-            // Industry filter
             if (state.industryFilter) {
                 filtered = filtered.filter(c => c.industry === state.industryFilter);
             }
 
-            // Date range filter
             if (state.dateFrom) {
                 const from = new Date(state.dateFrom);
                 filtered = filtered.filter(c => new Date(c.lastUpdated) >= from);
@@ -1274,7 +2570,6 @@
                 filtered = filtered.filter(c => new Date(c.lastUpdated) <= to);
             }
 
-            // Sorting
             const [sortField, sortDir] = state.sortBy.split('-');
             filtered.sort((a, b) => {
                 let comparison = 0;
@@ -1336,31 +2631,29 @@
             }
             pagination.classList.remove('hidden');
             pagination.innerHTML = `
-                <button class="pagination-btn" onclick="goToPage(${state.currentPage - 1})" ${state.currentPage === 1 ? 'disabled' : ''}>← Prev</button>
-                <span class="pagination-info">Page ${state.currentPage} of ${totalPages}</span>
+                <button class="pagination-btn" onclick="goToPage(${state.currentPage - 1})" ${state.currentPage === 1 ? 'disabled' : ''}>← Previous</button>
+                <span class="pagination-info">${state.currentPage} of ${totalPages}</span>
                 <button class="pagination-btn" onclick="goToPage(${state.currentPage + 1})" ${state.currentPage === totalPages ? 'disabled' : ''}>Next →</button>
             `;
         }
 
-        // Loading Skeleton
+        // Skeleton
         function showSkeleton() {
             customerList.innerHTML = Array(6).fill(`
                 <div class="skeleton-card">
-                    <div class="card-header">
-                        <div class="skeleton skeleton-title"></div>
-                        <div class="skeleton skeleton-badge"></div>
+                    <div class="skeleton skeleton-line w-70"></div>
+                    <div class="skeleton skeleton-line w-40"></div>
+                    <div style="display:flex;gap:16px;margin-top:24px;">
+                        <div class="skeleton skeleton-number"></div>
+                        <div class="skeleton skeleton-number"></div>
+                        <div class="skeleton skeleton-number"></div>
                     </div>
-                    <div class="skeleton skeleton-text"></div>
-                    <div class="skeleton-metrics">
-                        <div class="skeleton skeleton-metric"></div>
-                        <div class="skeleton skeleton-metric"></div>
-                        <div class="skeleton skeleton-metric"></div>
-                    </div>
+                    <div class="skeleton skeleton-line w-full" style="margin-top:16px;height:32px;"></div>
                 </div>
             `).join('');
         }
 
-        // Calculate max values for progress bars
+        // Max values
         function getMaxValues() {
             return {
                 pages: Math.max(...state.customers.map(c => c.totalPages)),
@@ -1369,36 +2662,50 @@
             };
         }
 
-        // Draw sparkline
+        // Sparkline
         function drawSparkline(canvas, data, color) {
             const ctx = canvas.getContext('2d');
-            const width = canvas.width = canvas.offsetWidth * 2;
-            const height = canvas.height = canvas.offsetHeight * 2;
-            ctx.scale(2, 2);
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.scale(dpr, dpr);
 
-            const w = width / 2;
-            const h = height / 2;
+            const w = rect.width;
+            const h = rect.height;
             const padding = 2;
             const max = Math.max(...data);
             const min = Math.min(...data);
             const range = max - min || 1;
 
+            // Draw area
             ctx.beginPath();
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 1.5;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
+            ctx.moveTo(padding, h);
+            data.forEach((value, i) => {
+                const x = padding + (i / (data.length - 1)) * (w - padding * 2);
+                const y = h - padding - ((value - min) / range) * (h - padding * 2);
+                ctx.lineTo(x, y);
+            });
+            ctx.lineTo(w - padding, h);
+            ctx.closePath();
+            ctx.fillStyle = color + '15';
+            ctx.fill();
 
+            // Draw line
+            ctx.beginPath();
             data.forEach((value, i) => {
                 const x = padding + (i / (data.length - 1)) * (w - padding * 2);
                 const y = h - padding - ((value - min) / range) * (h - padding * 2);
                 if (i === 0) ctx.moveTo(x, y);
                 else ctx.lineTo(x, y);
             });
-
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 1.5;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
             ctx.stroke();
 
-            // Draw endpoint dot
+            // End dot
             const lastX = w - padding;
             const lastY = h - padding - ((data[data.length - 1] - min) / range) * (h - padding * 2);
             ctx.beginPath();
@@ -1407,56 +2714,61 @@
             ctx.fill();
         }
 
-        // Render Functions
+        // Render customer list
         function renderCustomerList(customers) {
             if (customers.length === 0) {
-                customerList.innerHTML = '<div class="no-results">No customers found</div>';
+                customerList.innerHTML = `
+                    <div class="no-results">
+                        <div class="no-results-icon">◇</div>
+                        <div class="no-results-text">No customers match your criteria</div>
+                    </div>
+                `;
                 return;
             }
 
             const maxValues = getMaxValues();
 
-            customerList.innerHTML = customers.map(c => {
+            customerList.innerHTML = customers.map((c, index) => {
                 const totalHistory = c.history.pages.map((p, i) =>
                     p + c.history.assets[i] + c.history.fragments[i]
                 );
 
                 return `
-                <div class="customer-card view-transition" onclick="showCustomerDetail('${c.customerId}')" tabindex="0" role="button" aria-label="View ${c.customerName}">
-                    <div class="card-header">
-                        <div class="card-header-left">
+                <div class="customer-card reveal" style="animation-delay: ${index * 0.05}s" onclick="showCustomerDetail('${c.customerId}')" tabindex="0" role="button" aria-label="View ${c.customerName}">
+                    <div class="card-top">
+                        <div class="card-info">
+                            <div class="customer-name">${c.customerName}</div>
+                            <div class="customer-id">${c.customerId}</div>
+                        </div>
+                        <div class="card-actions">
+                            <span class="industry-badge">${c.industry}</span>
                             <button class="favorite-btn ${isFavorite(c.customerId) ? 'active' : ''}"
                                     onclick="toggleFavorite('${c.customerId}', event)"
                                     aria-label="${isFavorite(c.customerId) ? 'Remove from favorites' : 'Add to favorites'}">
                                 ${isFavorite(c.customerId) ? '★' : '☆'}
                             </button>
-                            <div>
-                                <div class="customer-name">${c.customerName}</div>
-                                <div class="customer-id">${c.customerId}</div>
-                            </div>
                         </div>
-                        <span class="industry-badge">${c.industry}</span>
                     </div>
                     <div class="card-metrics">
                         <div class="metric-item">
-                            <span class="metric-value">${formatNumber(c.totalPages)}</span>
-                            <span class="metric-label">Pages</span>
-                            <div class="progress-bar">
-                                <div class="progress-fill pages" style="width: ${(c.totalPages / maxValues.pages) * 100}%"></div>
+                            <div class="metric-value">${formatNumber(c.totalPages)}</div>
+                            <div class="metric-label">Pages</div>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill pages" style="width: ${(c.totalPages / maxValues.pages) * 100}%"></div>
                             </div>
                         </div>
                         <div class="metric-item">
-                            <span class="metric-value">${formatNumber(c.totalAssets)}</span>
-                            <span class="metric-label">Assets</span>
-                            <div class="progress-bar">
-                                <div class="progress-fill assets" style="width: ${(c.totalAssets / maxValues.assets) * 100}%"></div>
+                            <div class="metric-value">${formatNumber(c.totalAssets)}</div>
+                            <div class="metric-label">Assets</div>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill assets" style="width: ${(c.totalAssets / maxValues.assets) * 100}%"></div>
                             </div>
                         </div>
                         <div class="metric-item">
-                            <span class="metric-value">${formatNumber(c.contentFragments)}</span>
-                            <span class="metric-label">Fragments</span>
-                            <div class="progress-bar">
-                                <div class="progress-fill fragments" style="width: ${(c.contentFragments / maxValues.fragments) * 100}%"></div>
+                            <div class="metric-value">${formatNumber(c.contentFragments)}</div>
+                            <div class="metric-label">Fragments</div>
+                            <div class="metric-bar">
+                                <div class="metric-bar-fill fragments" style="width: ${(c.contentFragments / maxValues.fragments) * 100}%"></div>
                             </div>
                         </div>
                     </div>
@@ -1466,7 +2778,6 @@
                 </div>
             `}).join('');
 
-            // Draw sparklines after render
             requestAnimationFrame(() => {
                 customers.forEach(c => {
                     const canvas = document.querySelector(`canvas[data-customer="${c.customerId}"]`);
@@ -1474,7 +2785,7 @@
                         const totalHistory = c.history.pages.map((p, i) =>
                             p + c.history.assets[i] + c.history.fragments[i]
                         );
-                        drawSparkline(canvas, totalHistory, '#1a73e8');
+                        drawSparkline(canvas, totalHistory, '#8B2942');
                     }
                 });
             });
@@ -1491,6 +2802,11 @@
         }
 
         function renderCustomerMetrics(customer) {
+            // Show chat FAB and update header
+            document.getElementById('chat-fab').classList.remove('hidden');
+            document.getElementById('chat-customer-name').textContent = customer.customerName;
+            clearChatHistory();
+
             const industryAvg = getIndustryAverages(customer.industry);
             const maxForComparison = {
                 pages: Math.max(customer.totalPages, industryAvg.pages) * 1.2,
@@ -1500,10 +2816,13 @@
 
             customerDetail.innerHTML = `
                 <div class="detail-header">
-                    <button class="back-btn" onclick="showListView()" aria-label="Back to list">←</button>
-                    <div class="detail-title">
-                        <h2>${customer.customerName}</h2>
-                        <span class="industry-badge">${customer.industry}</span>
+                    <button class="back-btn" onclick="showListView()" aria-label="Back">←</button>
+                    <div class="detail-title-section">
+                        <h2 class="detail-title">${customer.customerName}</h2>
+                        <div class="detail-meta">
+                            <span class="industry-badge">${customer.industry}</span>
+                            <span class="customer-id">${customer.customerId}</span>
+                        </div>
                     </div>
                     <div class="detail-actions">
                         <button class="action-btn ${isFavorite(customer.customerId) ? 'active' : ''}"
@@ -1514,67 +2833,66 @@
                         <button class="action-btn" onclick="shareCustomer('${customer.customerId}')" aria-label="Share">↗</button>
                     </div>
                 </div>
-                <div class="metrics-grid">
-                    <div class="metric-card">
-                        <div class="metric-value">
+
+                <div class="metrics-hero">
+                    <div class="metric-hero-card">
+                        <div class="metric-hero-value">
                             ${formatNumber(customer.totalPages)}
-                            <span class="growth-indicator ${customer.growth.pages >= 0 ? 'positive' : 'negative'}">
+                            <span class="growth-badge ${customer.growth.pages >= 0 ? 'positive' : 'negative'}">
                                 ${customer.growth.pages >= 0 ? '+' : ''}${customer.growth.pages}%
                             </span>
                         </div>
-                        <div class="metric-label">Pages</div>
+                        <div class="metric-hero-label">Pages</div>
                     </div>
-                    <div class="metric-card">
-                        <div class="metric-value">
+                    <div class="metric-hero-card">
+                        <div class="metric-hero-value">
                             ${formatNumber(customer.totalAssets)}
-                            <span class="growth-indicator ${customer.growth.assets >= 0 ? 'positive' : 'negative'}">
+                            <span class="growth-badge ${customer.growth.assets >= 0 ? 'positive' : 'negative'}">
                                 ${customer.growth.assets >= 0 ? '+' : ''}${customer.growth.assets}%
                             </span>
                         </div>
-                        <div class="metric-label">Assets</div>
+                        <div class="metric-hero-label">Assets</div>
                     </div>
-                    <div class="metric-card">
-                        <div class="metric-value">
+                    <div class="metric-hero-card">
+                        <div class="metric-hero-value">
                             ${formatNumber(customer.contentFragments)}
-                            <span class="growth-indicator ${customer.growth.fragments >= 0 ? 'positive' : 'negative'}">
+                            <span class="growth-badge ${customer.growth.fragments >= 0 ? 'positive' : 'negative'}">
                                 ${customer.growth.fragments >= 0 ? '+' : ''}${customer.growth.fragments}%
                             </span>
                         </div>
-                        <div class="metric-label">Fragments</div>
+                        <div class="metric-hero-label">Fragments</div>
                     </div>
                 </div>
 
-                <div class="industry-comparison">
-                    <h4>vs ${customer.industry} Industry Average</h4>
-                    <div class="comparison-bars">
-                        <div class="comparison-bar-item">
-                            <span class="comparison-bar-label">Pages</span>
+                <div class="comparison-section">
+                    <div class="comparison-title">vs ${customer.industry} Industry Average</div>
+                    <div class="comparison-rows">
+                        <div class="comparison-row">
+                            <span class="comparison-row-label">Pages</span>
                             <div class="comparison-bar-track">
-                                <div class="comparison-bar-fill customer" style="width: ${(customer.totalPages / maxForComparison.pages) * 100}%"></div>
-                                <div class="comparison-bar-avg" style="left: ${(industryAvg.pages / maxForComparison.pages) * 100}%"></div>
+                                <div class="comparison-bar-fill" style="width: ${(customer.totalPages / maxForComparison.pages) * 100}%"></div>
+                                <div class="comparison-bar-marker" style="left: ${(industryAvg.pages / maxForComparison.pages) * 100}%"></div>
                             </div>
-                            <span class="comparison-bar-value">${formatNumber(customer.totalPages)}</span>
+                            <span class="comparison-row-value">${formatNumber(customer.totalPages)}</span>
                         </div>
-                        <div class="comparison-bar-item">
-                            <span class="comparison-bar-label">Assets</span>
+                        <div class="comparison-row">
+                            <span class="comparison-row-label">Assets</span>
                             <div class="comparison-bar-track">
-                                <div class="comparison-bar-fill customer" style="width: ${(customer.totalAssets / maxForComparison.assets) * 100}%"></div>
-                                <div class="comparison-bar-avg" style="left: ${(industryAvg.assets / maxForComparison.assets) * 100}%"></div>
+                                <div class="comparison-bar-fill" style="width: ${(customer.totalAssets / maxForComparison.assets) * 100}%"></div>
+                                <div class="comparison-bar-marker" style="left: ${(industryAvg.assets / maxForComparison.assets) * 100}%"></div>
                             </div>
-                            <span class="comparison-bar-value">${formatNumber(customer.totalAssets)}</span>
+                            <span class="comparison-row-value">${formatNumber(customer.totalAssets)}</span>
                         </div>
-                        <div class="comparison-bar-item">
-                            <span class="comparison-bar-label">Fragments</span>
+                        <div class="comparison-row">
+                            <span class="comparison-row-label">Fragments</span>
                             <div class="comparison-bar-track">
-                                <div class="comparison-bar-fill customer" style="width: ${(customer.contentFragments / maxForComparison.fragments) * 100}%"></div>
-                                <div class="comparison-bar-avg" style="left: ${(industryAvg.fragments / maxForComparison.fragments) * 100}%"></div>
+                                <div class="comparison-bar-fill" style="width: ${(customer.contentFragments / maxForComparison.fragments) * 100}%"></div>
+                                <div class="comparison-bar-marker" style="left: ${(industryAvg.fragments / maxForComparison.fragments) * 100}%"></div>
                             </div>
-                            <span class="comparison-bar-value">${formatNumber(customer.contentFragments)}</span>
+                            <span class="comparison-row-value">${formatNumber(customer.contentFragments)}</span>
                         </div>
                     </div>
-                    <div style="font-size: 0.7rem; color: var(--text-secondary); margin-top: 8px;">
-                        Black line = industry average
-                    </div>
+                    <div class="comparison-note">Industry average marker</div>
                 </div>
 
                 <div class="expandable-section" id="breakdown-section">
@@ -1584,28 +2902,30 @@
                     </div>
                     <div class="expandable-content">
                         <div class="expandable-inner">
-                            <ul class="breakdown-list">
-                                <li class="breakdown-item">
-                                    <span>Blog Posts</span>
-                                    <span>${formatNumber(Math.round(customer.totalPages * 0.3))}</span>
-                                </li>
-                                <li class="breakdown-item">
-                                    <span>Product Pages</span>
-                                    <span>${formatNumber(Math.round(customer.totalPages * 0.25))}</span>
-                                </li>
-                                <li class="breakdown-item">
-                                    <span>Landing Pages</span>
-                                    <span>${formatNumber(Math.round(customer.totalPages * 0.2))}</span>
-                                </li>
-                                <li class="breakdown-item">
-                                    <span>Support Articles</span>
-                                    <span>${formatNumber(Math.round(customer.totalPages * 0.15))}</span>
-                                </li>
-                                <li class="breakdown-item">
-                                    <span>Other Pages</span>
-                                    <span>${formatNumber(Math.round(customer.totalPages * 0.1))}</span>
-                                </li>
-                            </ul>
+                            <div class="expandable-padding">
+                                <ul class="breakdown-list">
+                                    <li class="breakdown-item">
+                                        <span>Blog Posts</span>
+                                        <span>${formatNumber(Math.round(customer.totalPages * 0.3))}</span>
+                                    </li>
+                                    <li class="breakdown-item">
+                                        <span>Product Pages</span>
+                                        <span>${formatNumber(Math.round(customer.totalPages * 0.25))}</span>
+                                    </li>
+                                    <li class="breakdown-item">
+                                        <span>Landing Pages</span>
+                                        <span>${formatNumber(Math.round(customer.totalPages * 0.2))}</span>
+                                    </li>
+                                    <li class="breakdown-item">
+                                        <span>Support Articles</span>
+                                        <span>${formatNumber(Math.round(customer.totalPages * 0.15))}</span>
+                                    </li>
+                                    <li class="breakdown-item">
+                                        <span>Other Pages</span>
+                                        <span>${formatNumber(Math.round(customer.totalPages * 0.1))}</span>
+                                    </li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -1617,13 +2937,15 @@
                     </div>
                     <div class="expandable-content">
                         <div class="expandable-inner">
-                            <div class="chart-controls">
-                                <button class="chart-btn ${state.chartType === 'bar' ? 'active' : ''}" onclick="switchChartType('bar')">Bar</button>
-                                <button class="chart-btn ${state.chartType === 'pie' ? 'active' : ''}" onclick="switchChartType('pie')">Pie</button>
-                                <button class="chart-btn ${state.chartType === 'doughnut' ? 'active' : ''}" onclick="switchChartType('doughnut')">Doughnut</button>
-                            </div>
-                            <div class="chart-container">
-                                <canvas id="customer-chart"></canvas>
+                            <div class="expandable-padding">
+                                <div class="chart-controls">
+                                    <button class="chart-btn ${state.chartType === 'bar' ? 'active' : ''}" onclick="switchChartType('bar')">Bar</button>
+                                    <button class="chart-btn ${state.chartType === 'pie' ? 'active' : ''}" onclick="switchChartType('pie')">Pie</button>
+                                    <button class="chart-btn ${state.chartType === 'doughnut' ? 'active' : ''}" onclick="switchChartType('doughnut')">Doughnut</button>
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="customer-chart"></canvas>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1631,19 +2953,21 @@
 
                 <div class="expandable-section open" id="timeseries-section">
                     <div class="expandable-header" onclick="toggleSection('timeseries-section')">
-                        <h4>Historical Trends (6 Months)</h4>
+                        <h4>Historical Trends</h4>
                         <span class="expand-icon">▼</span>
                     </div>
                     <div class="expandable-content">
                         <div class="expandable-inner">
-                            <div class="chart-container">
-                                <canvas id="timeseries-chart"></canvas>
+                            <div class="expandable-padding">
+                                <div class="chart-container">
+                                    <canvas id="timeseries-chart"></canvas>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="last-updated">Last updated: ${formatDate(customer.lastUpdated)}</div>
+                <div class="last-updated">Updated ${formatDate(customer.lastUpdated)}</div>
             `;
 
             createMetricsChart(customer, state.chartType);
@@ -1651,75 +2975,81 @@
         }
 
         function toggleSection(sectionId) {
-            const section = document.getElementById(sectionId);
-            section.classList.toggle('open');
+            document.getElementById(sectionId).classList.toggle('open');
         }
 
         function shareCustomer(customerId) {
             const url = `${window.location.origin}${window.location.pathname}#customer/${customerId}`;
             navigator.clipboard.writeText(url).then(() => {
-                showToast('Link copied to clipboard!');
+                showToast('Link copied');
             }).catch(() => {
                 showToast('Failed to copy link');
             });
         }
 
+        function destroyCharts() {
+            state.charts.forEach(chart => chart.destroy());
+            state.charts = [];
+        }
+
         function createMetricsChart(customer, chartType) {
             destroyCharts();
-
             const ctx = document.getElementById('customer-chart');
             if (!ctx) return;
 
-            const data = {
-                labels: ['Pages', 'Assets', 'Fragments'],
-                datasets: [{
-                    label: 'Content Metrics',
-                    data: [customer.totalPages, customer.totalAssets, customer.contentFragments],
-                    backgroundColor: ['#1a73e8', '#34a853', '#fbbc04'],
-                    borderColor: ['#1557b0', '#2d8f47', '#d9a603'],
-                    borderWidth: 1
-                }]
+            const colors = {
+                burgundy: '#8B2942',
+                sage: '#5A7A5A',
+                gold: '#C9A962'
             };
-
-            const options = {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: chartType !== 'bar',
-                        position: 'bottom'
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                const value = formatNumber(context.raw);
-                                if (chartType !== 'bar') {
-                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = ((context.raw / total) * 100).toFixed(1);
-                                    return `${context.label}: ${value} (${percentage}%)`;
-                                }
-                                return `${context.label}: ${value}`;
-                            }
-                        }
-                    }
-                }
-            };
-
-            if (chartType === 'bar') {
-                options.scales = {
-                    y: {
-                        beginAtZero: true,
-                        ticks: {
-                            callback: value => formatNumber(value)
-                        }
-                    }
-                };
-            }
 
             state.charts.push(new Chart(ctx, {
                 type: chartType,
-                data: data,
-                options: options
+                data: {
+                    labels: ['Pages', 'Assets', 'Fragments'],
+                    datasets: [{
+                        data: [customer.totalPages, customer.totalAssets, customer.contentFragments],
+                        backgroundColor: [colors.burgundy, colors.sage, colors.gold],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: chartType !== 'bar',
+                            position: 'bottom',
+                            labels: { padding: 20, usePointStyle: true }
+                        },
+                        tooltip: {
+                            backgroundColor: '#2D2A26',
+                            titleFont: { family: "'DM Sans'" },
+                            bodyFont: { family: "'DM Sans'" },
+                            padding: 12,
+                            cornerRadius: 2,
+                            callbacks: {
+                                label: function(context) {
+                                    const value = formatNumber(context.raw);
+                                    if (chartType !== 'bar') {
+                                        const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                        const pct = ((context.raw / total) * 100).toFixed(1);
+                                        return `${context.label}: ${value} (${pct}%)`;
+                                    }
+                                    return `${context.label}: ${value}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: chartType === 'bar' ? {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#E5E0DA' },
+                            ticks: { callback: v => formatNumber(v) }
+                        },
+                        x: { grid: { display: false } }
+                    } : {}
+                }
             }));
         }
 
@@ -1728,6 +3058,11 @@
             if (!ctx) return;
 
             const months = ['6mo ago', '5mo ago', '4mo ago', '3mo ago', '2mo ago', '1mo ago', 'Now'];
+            const colors = {
+                burgundy: '#8B2942',
+                sage: '#5A7A5A',
+                gold: '#C9A962'
+            };
 
             state.charts.push(new Chart(ctx, {
                 type: 'line',
@@ -1737,63 +3072,66 @@
                         {
                             label: 'Pages',
                             data: customer.history.pages,
-                            borderColor: '#1a73e8',
-                            backgroundColor: 'rgba(26, 115, 232, 0.1)',
+                            borderColor: colors.burgundy,
+                            backgroundColor: colors.burgundy + '15',
                             fill: true,
-                            tension: 0.4
+                            tension: 0.4,
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            pointHoverRadius: 4
                         },
                         {
                             label: 'Assets',
                             data: customer.history.assets,
-                            borderColor: '#34a853',
-                            backgroundColor: 'rgba(52, 168, 83, 0.1)',
+                            borderColor: colors.sage,
+                            backgroundColor: colors.sage + '15',
                             fill: true,
-                            tension: 0.4
+                            tension: 0.4,
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            pointHoverRadius: 4
                         },
                         {
                             label: 'Fragments',
                             data: customer.history.fragments,
-                            borderColor: '#fbbc04',
-                            backgroundColor: 'rgba(251, 188, 4, 0.1)',
+                            borderColor: colors.gold,
+                            backgroundColor: colors.gold + '15',
                             fill: true,
-                            tension: 0.4
+                            tension: 0.4,
+                            borderWidth: 2,
+                            pointRadius: 0,
+                            pointHoverRadius: 4
                         }
                     ]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
-                    interaction: {
-                        intersect: false,
-                        mode: 'index'
-                    },
+                    interaction: { intersect: false, mode: 'index' },
                     plugins: {
                         legend: {
-                            position: 'bottom'
+                            position: 'bottom',
+                            labels: { padding: 20, usePointStyle: true }
                         },
                         tooltip: {
+                            backgroundColor: '#2D2A26',
+                            padding: 12,
+                            cornerRadius: 2,
                             callbacks: {
-                                label: function(context) {
-                                    return `${context.dataset.label}: ${formatNumber(context.raw)}`;
-                                }
+                                label: ctx => `${ctx.dataset.label}: ${formatNumber(ctx.raw)}`
                             }
                         }
                     },
                     scales: {
                         y: {
                             beginAtZero: true,
-                            ticks: {
-                                callback: value => formatNumber(value)
-                            }
-                        }
+                            grid: { color: '#E5E0DA' },
+                            ticks: { callback: v => formatNumber(v) }
+                        },
+                        x: { grid: { display: false } }
                     }
                 }
             }));
-        }
-
-        function destroyCharts() {
-            state.charts.forEach(chart => chart.destroy());
-            state.charts = [];
         }
 
         function switchChartType(type) {
@@ -1811,7 +3149,7 @@
             } else if (state.selectedForComparison.length < 4) {
                 state.selectedForComparison.push(customerId);
             } else {
-                showToast('Maximum 4 customers can be compared');
+                showToast('Maximum 4 customers');
                 return;
             }
             renderComparisonView();
@@ -1843,29 +3181,23 @@
             }, {});
 
             const topCustomers = [...selectedCustomers]
-                .map(c => ({
-                    name: c.customerName,
-                    total: c.totalPages + c.totalAssets + c.contentFragments
-                }))
+                .map(c => ({ name: c.customerName, total: c.totalPages + c.totalAssets + c.contentFragments }))
                 .sort((a, b) => b.total - a.total)
                 .slice(0, 5);
 
-            // Build heatmap data
             const maxValues = getMaxValues();
 
             comparisonView.innerHTML = `
-                <div class="comparison-header">
-                    <button class="back-btn" onclick="showListView()" aria-label="Back to list">←</button>
-                    <h2>Customer Comparison</h2>
-                    <div class="comparison-controls">
-                        <button class="toggle-btn ${state.showPercentages ? 'active' : ''}" onclick="togglePercentages()">
-                            ${state.showPercentages ? '% Mode' : '# Mode'}
-                        </button>
-                    </div>
+                <div class="comparison-view-header">
+                    <button class="back-btn" onclick="showListView()" aria-label="Back">←</button>
+                    <h2 class="comparison-view-title">Customer Comparison</h2>
+                    <button class="toggle-btn ${state.showPercentages ? 'active' : ''}" onclick="togglePercentages()">
+                        ${state.showPercentages ? 'Percentages' : 'Numbers'}
+                    </button>
                 </div>
 
-                <div class="customer-select-section">
-                    <h4>Select customers to compare (max 4):</h4>
+                <div class="customer-selector">
+                    <div class="selector-label">Select up to 4 customers to compare</div>
                     <div class="customer-chips">
                         ${state.customers.map(c => `
                             <span class="customer-chip ${state.selectedForComparison.includes(c.customerId) ? 'selected' : ''}"
@@ -1883,20 +3215,20 @@
                     </div>
                     <div class="stat-card">
                         <div class="stat-value">${state.showPercentages ? ((totals.pages / grandTotal) * 100).toFixed(1) + '%' : formatNumber(totals.pages)}</div>
-                        <div class="stat-label">Total Pages</div>
+                        <div class="stat-label">Pages</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-value">${state.showPercentages ? ((totals.assets / grandTotal) * 100).toFixed(1) + '%' : formatNumber(totals.assets)}</div>
-                        <div class="stat-label">Total Assets</div>
+                        <div class="stat-label">Assets</div>
                     </div>
                     <div class="stat-card">
                         <div class="stat-value">${state.showPercentages ? ((totals.fragments / grandTotal) * 100).toFixed(1) + '%' : formatNumber(totals.fragments)}</div>
-                        <div class="stat-label">Total Fragments</div>
+                        <div class="stat-label">Fragments</div>
                     </div>
                 </div>
 
                 <div class="chart-section">
-                    <h3>Content Heatmap</h3>
+                    <div class="chart-section-title">Content Heatmap</div>
                     <div class="heatmap-container">
                         <div class="heatmap">
                             <div class="heatmap-row">
@@ -1906,15 +3238,15 @@
                                 <div class="heatmap-header">Fragments</div>
                             </div>
                             ${selectedCustomers.slice(0, 10).map(c => {
-                                const pagesIntensity = c.totalPages / maxValues.pages;
-                                const assetsIntensity = c.totalAssets / maxValues.assets;
-                                const fragmentsIntensity = c.contentFragments / maxValues.fragments;
+                                const pI = c.totalPages / maxValues.pages;
+                                const aI = c.totalAssets / maxValues.assets;
+                                const fI = c.contentFragments / maxValues.fragments;
                                 return `
                                 <div class="heatmap-row">
                                     <div class="heatmap-label" title="${c.customerName}">${c.customerName}</div>
-                                    <div class="heatmap-cell" style="background: rgba(26, 115, 232, ${0.2 + pagesIntensity * 0.8})">${formatNumber(c.totalPages)}</div>
-                                    <div class="heatmap-cell" style="background: rgba(52, 168, 83, ${0.2 + assetsIntensity * 0.8})">${formatNumber(c.totalAssets)}</div>
-                                    <div class="heatmap-cell" style="background: rgba(251, 188, 4, ${0.2 + fragmentsIntensity * 0.8})">${formatNumber(c.contentFragments)}</div>
+                                    <div class="heatmap-cell" style="background: rgba(139, 41, 66, ${0.25 + pI * 0.75})">${formatNumber(c.totalPages)}</div>
+                                    <div class="heatmap-cell" style="background: rgba(90, 122, 90, ${0.25 + aI * 0.75})">${formatNumber(c.totalAssets)}</div>
+                                    <div class="heatmap-cell" style="background: rgba(201, 169, 98, ${0.35 + fI * 0.65})">${formatNumber(c.contentFragments)}</div>
                                 </div>
                             `}).join('')}
                         </div>
@@ -1923,7 +3255,7 @@
 
                 ${state.selectedForComparison.length >= 2 ? `
                 <div class="chart-section">
-                    <h3>Radar Comparison</h3>
+                    <div class="chart-section-title">Radar Comparison</div>
                     <div class="comparison-chart-container">
                         <canvas id="radar-chart"></canvas>
                     </div>
@@ -1931,14 +3263,14 @@
                 ` : ''}
 
                 <div class="chart-section">
-                    <h3>Content by Industry</h3>
+                    <div class="chart-section-title">Content by Industry</div>
                     <div class="comparison-chart-container">
                         <canvas id="industry-chart"></canvas>
                     </div>
                 </div>
 
                 <div class="chart-section">
-                    <h3>Top ${Math.min(5, selectedCustomers.length)} Customers by Total Content</h3>
+                    <div class="chart-section-title">Top Customers by Total Content</div>
                     <div class="comparison-chart-container">
                         <canvas id="top-customers-chart"></canvas>
                     </div>
@@ -1947,12 +3279,11 @@
 
             destroyCharts();
 
-            // Radar Chart for selected customers
+            const chartColors = ['#8B2942', '#5A7A5A', '#C9A962', '#2D2A26', '#D4A5A5', '#6B6560', '#A83D56', '#7A8B7A'];
+
             if (state.selectedForComparison.length >= 2) {
                 const radarCtx = document.getElementById('radar-chart');
                 const radarCustomers = state.customers.filter(c => state.selectedForComparison.includes(c.customerId));
-                const colors = ['#1a73e8', '#ea4335', '#34a853', '#fbbc04'];
-
                 state.charts.push(new Chart(radarCtx, {
                     type: 'radar',
                     data: {
@@ -1964,9 +3295,10 @@
                                 (c.totalAssets / maxValues.assets) * 100,
                                 (c.contentFragments / maxValues.fragments) * 100
                             ],
-                            borderColor: colors[i],
-                            backgroundColor: colors[i] + '33',
-                            borderWidth: 2
+                            borderColor: chartColors[i],
+                            backgroundColor: chartColors[i] + '25',
+                            borderWidth: 2,
+                            pointRadius: 3
                         }))
                     },
                     options: {
@@ -1976,28 +3308,24 @@
                             r: {
                                 beginAtZero: true,
                                 max: 100,
-                                ticks: {
-                                    callback: value => value + '%'
-                                }
+                                grid: { color: '#E5E0DA' },
+                                angleLines: { color: '#E5E0DA' },
+                                ticks: { callback: v => v + '%', backdropColor: 'transparent' }
                             }
                         },
                         plugins: {
-                            legend: {
-                                position: 'bottom'
-                            },
+                            legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true } },
                             tooltip: {
-                                callbacks: {
-                                    label: function(context) {
-                                        return `${context.dataset.label}: ${context.raw.toFixed(1)}% of max`;
-                                    }
-                                }
+                                backgroundColor: '#2D2A26',
+                                padding: 12,
+                                cornerRadius: 2,
+                                callbacks: { label: ctx => `${ctx.dataset.label}: ${ctx.raw.toFixed(1)}%` }
                             }
                         }
                     }
                 }));
             }
 
-            // Industry Chart
             const industryCtx = document.getElementById('industry-chart');
             state.charts.push(new Chart(industryCtx, {
                 type: 'doughnut',
@@ -2005,25 +3333,26 @@
                     labels: Object.keys(industryData),
                     datasets: [{
                         data: Object.values(industryData),
-                        backgroundColor: ['#1a73e8', '#34a853', '#fbbc04', '#ea4335', '#9c27b0', '#00bcd4', '#ff9800', '#795548']
+                        backgroundColor: chartColors,
+                        borderWidth: 0
                     }]
                 },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
+                    cutout: '60%',
                     plugins: {
-                        legend: {
-                            position: 'right'
-                        },
+                        legend: { position: 'right', labels: { padding: 16, usePointStyle: true } },
                         tooltip: {
+                            backgroundColor: '#2D2A26',
+                            padding: 12,
+                            cornerRadius: 2,
                             callbacks: {
-                                label: function(context) {
-                                    const value = formatNumber(context.raw);
-                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                    const percentage = ((context.raw / total) * 100).toFixed(1);
-                                    return state.showPercentages
-                                        ? `${context.label}: ${percentage}%`
-                                        : `${context.label}: ${value} (${percentage}%)`;
+                                label: function(ctx) {
+                                    const v = formatNumber(ctx.raw);
+                                    const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                                    const pct = ((ctx.raw / total) * 100).toFixed(1);
+                                    return state.showPercentages ? `${ctx.label}: ${pct}%` : `${ctx.label}: ${v} (${pct}%)`;
                                 }
                             }
                         }
@@ -2031,18 +3360,16 @@
                 }
             }));
 
-            // Top Customers Chart
             const topCtx = document.getElementById('top-customers-chart');
             state.charts.push(new Chart(topCtx, {
                 type: 'bar',
                 data: {
                     labels: topCustomers.map(c => c.name),
                     datasets: [{
-                        label: 'Total Content',
                         data: topCustomers.map(c => c.total),
-                        backgroundColor: '#1a73e8',
-                        borderColor: '#1557b0',
-                        borderWidth: 1
+                        backgroundColor: '#8B2942',
+                        borderWidth: 0,
+                        borderRadius: 2
                     }]
                 },
                 options: {
@@ -2050,17 +3377,18 @@
                     responsive: true,
                     maintainAspectRatio: false,
                     plugins: {
-                        legend: {
-                            display: false
-                        },
+                        legend: { display: false },
                         tooltip: {
+                            backgroundColor: '#2D2A26',
+                            padding: 12,
+                            cornerRadius: 2,
                             callbacks: {
-                                label: function(context) {
+                                label: function(ctx) {
                                     if (state.showPercentages) {
                                         const total = topCustomers.reduce((sum, c) => sum + c.total, 0);
-                                        return `${((context.raw / total) * 100).toFixed(1)}%`;
+                                        return `${((ctx.raw / total) * 100).toFixed(1)}%`;
                                     }
-                                    return `Total: ${formatNumber(context.raw)}`;
+                                    return formatNumber(ctx.raw);
                                 }
                             }
                         }
@@ -2068,18 +3396,16 @@
                     scales: {
                         x: {
                             beginAtZero: true,
-                            ticks: {
-                                callback: value => state.showPercentages
-                                    ? ((value / topCustomers.reduce((sum, c) => sum + c.total, 0)) * 100).toFixed(0) + '%'
-                                    : formatNumber(value)
-                            }
-                        }
+                            grid: { color: '#E5E0DA' },
+                            ticks: { callback: v => formatNumber(v) }
+                        },
+                        y: { grid: { display: false } }
                     }
                 }
             }));
         }
 
-        // Navigation Functions
+        // Navigation
         function showCustomerDetail(customerId) {
             state.selectedCustomer = state.customers.find(c => c.customerId === customerId);
             if (!state.selectedCustomer) return;
@@ -2092,7 +3418,6 @@
             pagination.classList.add('hidden');
             comparisonView.classList.add('hidden');
             customerDetail.classList.remove('hidden');
-            customerDetail.classList.add('view-transition');
 
             renderCustomerMetrics(state.selectedCustomer);
         }
@@ -2104,11 +3429,15 @@
 
             destroyCharts();
 
+            // Show chat FAB for list view and update header
+            document.getElementById('chat-fab').classList.remove('hidden');
+            document.getElementById('chat-customer-name').textContent = 'All Customers';
+            clearChatHistory();
+
             filterSection.classList.remove('hidden');
             customerList.classList.remove('hidden');
             customerDetail.classList.add('hidden');
             comparisonView.classList.add('hidden');
-            customerList.classList.add('view-transition');
             renderPagination();
         }
 
@@ -2123,18 +3452,14 @@
             pagination.classList.add('hidden');
             customerDetail.classList.add('hidden');
             comparisonView.classList.remove('hidden');
-            comparisonView.classList.add('view-transition');
 
             renderComparisonView();
         }
 
-        // Hash Routing
         function handleHashChange() {
             const hash = window.location.hash.slice(1);
-
             if (hash.startsWith('customer/')) {
-                const customerId = hash.replace('customer/', '');
-                showCustomerDetail(customerId);
+                showCustomerDetail(hash.replace('customer/', ''));
             } else if (hash === 'comparison') {
                 showComparisonView();
             } else {
@@ -2142,10 +3467,233 @@
             }
         }
 
+        // Chat Functions
+        function openChat() {
+            state.chatOpen = true;
+            document.getElementById('chat-panel').classList.add('open');
+            document.getElementById('chat-overlay').classList.add('visible');
+            const input = document.getElementById('chat-input');
+            input.placeholder = state.selectedCustomer
+                ? 'Ask about this customer...'
+                : 'Ask about your customers...';
+            input.focus();
+            renderChatMessages();
+        }
+
+        function closeChat() {
+            state.chatOpen = false;
+            document.getElementById('chat-panel').classList.remove('open');
+            document.getElementById('chat-overlay').classList.remove('visible');
+        }
+
+        function clearChatHistory() {
+            state.chatMessages = [];
+            renderChatMessages();
+        }
+
+        function getIndustryAverage(industry) {
+            const industryCustomers = state.customers.filter(c => c.industry === industry);
+            if (industryCustomers.length === 0) return { pages: 0, assets: 0, fragments: 0 };
+            return {
+                pages: Math.round(industryCustomers.reduce((sum, c) => sum + c.totalPages, 0) / industryCustomers.length),
+                assets: Math.round(industryCustomers.reduce((sum, c) => sum + c.totalAssets, 0) / industryCustomers.length),
+                fragments: Math.round(industryCustomers.reduce((sum, c) => sum + c.contentFragments, 0) / industryCustomers.length)
+            };
+        }
+
+        function buildCustomerContext() {
+            // Single customer view
+            if (state.selectedCustomer) {
+                const customer = state.selectedCustomer;
+                return {
+                    mode: 'single',
+                    customerName: customer.customerName,
+                    customerId: customer.customerId,
+                    industry: customer.industry,
+                    totalPages: customer.totalPages,
+                    totalAssets: customer.totalAssets,
+                    contentFragments: customer.contentFragments,
+                    lastUpdated: customer.lastUpdated,
+                    growth: customer.growth,
+                    history: customer.history,
+                    industryAverage: getIndustryAverage(customer.industry)
+                };
+            }
+
+            // List view - include all customers for comparison
+            return {
+                mode: 'list',
+                customers: state.filteredCustomers.map(c => ({
+                    customerName: c.customerName,
+                    customerId: c.customerId,
+                    industry: c.industry,
+                    totalPages: c.totalPages,
+                    totalAssets: c.totalAssets,
+                    contentFragments: c.contentFragments,
+                    growth: c.growth,
+                    total: c.totalPages + c.totalAssets + c.contentFragments
+                })),
+                industries: [...new Set(state.filteredCustomers.map(c => c.industry))],
+                totals: {
+                    customers: state.filteredCustomers.length,
+                    pages: state.filteredCustomers.reduce((sum, c) => sum + c.totalPages, 0),
+                    assets: state.filteredCustomers.reduce((sum, c) => sum + c.totalAssets, 0),
+                    fragments: state.filteredCustomers.reduce((sum, c) => sum + c.contentFragments, 0)
+                }
+            };
+        }
+
+        function renderChatMessages() {
+            const container = document.getElementById('chat-messages');
+            const suggested = document.getElementById('chat-suggested');
+            const isListView = !state.selectedCustomer;
+
+            // Render suggested questions based on view
+            if (isListView) {
+                suggested.innerHTML = `
+                    <button class="chat-suggested-btn" onclick="askSuggestedQuestion('Who are the top performing customers?')">Top performers</button>
+                    <button class="chat-suggested-btn" onclick="askSuggestedQuestion('Compare customers by industry')">Industry comparison</button>
+                    <button class="chat-suggested-btn" onclick="askSuggestedQuestion('Which customers are growing fastest?')">Growth leaders</button>
+                    <button class="chat-suggested-btn" onclick="askSuggestedQuestion('Give me a portfolio summary')">Portfolio summary</button>
+                `;
+            } else {
+                suggested.innerHTML = `
+                    <button class="chat-suggested-btn" onclick="askSuggestedQuestion('How is this customer performing?')">Performance overview</button>
+                    <button class="chat-suggested-btn" onclick="askSuggestedQuestion('What are their growth trends?')">Growth trends</button>
+                    <button class="chat-suggested-btn" onclick="askSuggestedQuestion('How do they compare to industry average?')">Industry comparison</button>
+                    <button class="chat-suggested-btn" onclick="askSuggestedQuestion('Which metric is growing fastest?')">Fastest growth</button>
+                `;
+            }
+
+            if (state.chatMessages.length === 0 && !state.chatLoading) {
+                const emptyTitle = isListView ? 'Ask about your customers' : 'Ask about this customer';
+                const emptyDesc = isListView
+                    ? 'I can help you compare customers, identify top performers, and analyze trends across your portfolio.'
+                    : 'I can help you understand metrics, trends, and comparisons for this customer\'s data.';
+
+                container.innerHTML = `
+                    <div class="chat-empty">
+                        <div class="chat-empty-icon">💬</div>
+                        <h4>${emptyTitle}</h4>
+                        <p>${emptyDesc}</p>
+                    </div>
+                `;
+                suggested.style.display = 'flex';
+                return;
+            }
+
+            suggested.style.display = state.chatMessages.length > 0 ? 'none' : 'flex';
+
+            let html = state.chatMessages.map(msg => {
+                const content = msg.role === 'assistant'
+                    ? formatMarkdown(msg.content)
+                    : escapeHtml(msg.content);
+                return `<div class="chat-message ${msg.role}">${content}</div>`;
+            }).join('');
+
+            if (state.chatLoading) {
+                html += `
+                    <div class="chat-typing">
+                        <div class="chat-typing-dot"></div>
+                        <div class="chat-typing-dot"></div>
+                        <div class="chat-typing-dot"></div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatMarkdown(text) {
+            // Simple markdown formatting
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/^- (.+)$/gm, '<li>$1</li>')
+                .replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>')
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>')
+                .replace(/^(.+)$/, '<p>$1</p>')
+                .replace(/<p><ul>/g, '<ul>')
+                .replace(/<\/ul><\/p>/g, '</ul>');
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+
+            if (!message || state.chatLoading) return;
+
+            const customerContext = buildCustomerContext();
+
+            // Add user message
+            state.chatMessages.push({ role: 'user', content: message });
+            input.value = '';
+            input.style.height = 'auto';
+            state.chatLoading = true;
+            renderChatMessages();
+
+            try {
+                const response = await fetch(`${CHAT_API_URL}/chat`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message,
+                        customerContext,
+                        conversationHistory: state.chatMessages.slice(0, -1).map(m => ({
+                            role: m.role,
+                            content: m.content
+                        }))
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Failed to get response');
+                }
+
+                const data = await response.json();
+                state.chatMessages.push({ role: 'assistant', content: data.message });
+            } catch (error) {
+                console.error('Chat error:', error);
+                state.chatMessages.push({
+                    role: 'assistant',
+                    content: 'Sorry, I encountered an error. Please try again.'
+                });
+            } finally {
+                state.chatLoading = false;
+                renderChatMessages();
+            }
+        }
+
+        function askSuggestedQuestion(question) {
+            document.getElementById('chat-input').value = question;
+            sendChatMessage();
+        }
+
+        function handleChatKeydown(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendChatMessage();
+            }
+
+            // Auto-resize textarea
+            const textarea = event.target;
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+        }
+
+        // Chat overlay click to close
+        document.getElementById('chat-overlay').addEventListener('click', closeChat);
+
         // Pull to Refresh
-        let touchStartY = 0;
-        let touchMoveY = 0;
-        let isPulling = false;
+        let touchStartY = 0, touchMoveY = 0, isPulling = false;
 
         document.addEventListener('touchstart', (e) => {
             if (window.scrollY === 0 && state.currentView === 'list') {
@@ -2158,7 +3706,6 @@
             if (!isPulling) return;
             touchMoveY = e.touches[0].clientY;
             const pullDistance = touchMoveY - touchStartY;
-
             if (pullDistance > 50 && pullDistance < 150) {
                 pullIndicator.classList.add('visible');
                 pullIndicator.querySelector('.pull-text').textContent = 'Release to refresh';
@@ -2171,12 +3718,9 @@
         document.addEventListener('touchend', () => {
             if (!isPulling) return;
             const pullDistance = touchMoveY - touchStartY;
-
             if (pullDistance > 100) {
                 pullIndicator.classList.add('refreshing');
                 pullIndicator.querySelector('.pull-text').textContent = 'Refreshing...';
-
-                // Simulate refresh
                 setTimeout(() => {
                     pullIndicator.classList.remove('visible', 'refreshing');
                     showToast('Data refreshed');
@@ -2185,7 +3729,6 @@
             } else {
                 pullIndicator.classList.remove('visible');
             }
-
             isPulling = false;
             touchStartY = 0;
             touchMoveY = 0;
@@ -2200,14 +3743,11 @@
         }, 200));
 
         searchInput.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') {
-                clearSearch();
-            }
+            if (e.key === 'Escape') clearSearch();
         });
 
         window.addEventListener('hashchange', handleHashChange);
 
-        // Keyboard navigation for cards
         customerList.addEventListener('keydown', function(e) {
             if (e.key === 'Enter' || e.key === ' ') {
                 const card = e.target.closest('.customer-card');
@@ -2218,16 +3758,157 @@
             }
         });
 
-        // Initialize
+        // ========================================
+        // THEME TOGGLE & DRAGON EFFECTS
+        // ========================================
+
+        // Theme state
+        let currentTheme = localStorage.getItem('kyc-theme') || 'classic';
+        let emberInterval = null;
+
+        // Initialize theme on load
+        function initTheme() {
+            if (currentTheme === 'dragon') {
+                document.documentElement.setAttribute('data-theme', 'dragon');
+                updateThemeToggle('dragon');
+                startEmbers();
+            }
+        }
+
+        // Toggle between classic and dragon themes
+        function toggleTheme() {
+            const newTheme = currentTheme === 'classic' ? 'dragon' : 'classic';
+            currentTheme = newTheme;
+            localStorage.setItem('kyc-theme', newTheme);
+
+            if (newTheme === 'dragon') {
+                document.documentElement.setAttribute('data-theme', 'dragon');
+                updateThemeToggle('dragon');
+                startEmbers();
+                showToast('Dragon theme activated! 🐉');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                updateThemeToggle('classic');
+                stopEmbers();
+                showToast('Classic theme restored');
+            }
+
+            // Update chart colors if charts are active
+            updateChartColors();
+        }
+
+        // Update theme toggle button appearance
+        function updateThemeToggle(theme) {
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+
+            if (theme === 'dragon') {
+                icon.textContent = '🐉';
+                label.textContent = 'Dragon';
+            } else {
+                icon.textContent = '🏰';
+                label.textContent = 'Classic';
+            }
+        }
+
+        // Ember particle system
+        function createEmber() {
+            const container = document.getElementById('ember-container');
+            if (!container || currentTheme !== 'dragon') return;
+
+            const ember = document.createElement('div');
+            ember.className = 'ember';
+
+            // Random position
+            ember.style.left = Math.random() * 100 + 'vw';
+            ember.style.bottom = '-10px';
+
+            // Random size
+            const size = 2 + Math.random() * 4;
+            ember.style.width = size + 'px';
+            ember.style.height = size + 'px';
+
+            // Random color variation
+            const colors = ['#FFD700', '#FF6B35', '#FF4757', '#FFA500'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            ember.style.background = color;
+            ember.style.boxShadow = `0 0 ${size * 2}px ${color}, 0 0 ${size * 4}px rgba(255, 107, 53, 0.5)`;
+
+            // Animation
+            const duration = 4 + Math.random() * 6;
+            const drift = (Math.random() - 0.5) * 200;
+
+            ember.style.animation = `emberRise ${duration}s ease-out forwards`;
+            ember.style.setProperty('--drift', drift + 'px');
+
+            // Custom keyframes for drift
+            ember.animate([
+                { transform: 'translateY(0) translateX(0) scale(1)', opacity: 0 },
+                { transform: 'translateY(-20vh) translateX(' + (drift * 0.3) + 'px) scale(1)', opacity: 1, offset: 0.1 },
+                { transform: 'translateY(-60vh) translateX(' + (drift * 0.7) + 'px) scale(0.8)', opacity: 0.8, offset: 0.7 },
+                { transform: 'translateY(-100vh) translateX(' + drift + 'px) scale(0.2) rotate(720deg)', opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                easing: 'ease-out',
+                fill: 'forwards'
+            });
+
+            container.appendChild(ember);
+
+            // Remove ember after animation
+            setTimeout(() => {
+                ember.remove();
+            }, duration * 1000);
+        }
+
+        function startEmbers() {
+            if (emberInterval) return;
+            emberInterval = setInterval(createEmber, 200);
+            // Create initial burst
+            for (let i = 0; i < 10; i++) {
+                setTimeout(createEmber, i * 100);
+            }
+        }
+
+        function stopEmbers() {
+            if (emberInterval) {
+                clearInterval(emberInterval);
+                emberInterval = null;
+            }
+            // Clear existing embers
+            const container = document.getElementById('ember-container');
+            if (container) {
+                container.innerHTML = '';
+            }
+        }
+
+        // Update chart colors based on theme
+        function updateChartColors() {
+            if (state.charts.length === 0) return;
+
+            const isDragon = currentTheme === 'dragon';
+
+            // Update Chart.js defaults
+            Chart.defaults.color = isDragon ? '#B8A99A' : '#6B6560';
+            Chart.defaults.borderColor = isDragon ? '#2D2438' : '#E5E0DA';
+
+            // Re-render current view to update charts
+            if (state.currentView === 'detail' && state.selectedCustomer) {
+                renderCustomerMetrics(state.selectedCustomer);
+            } else if (state.currentView === 'comparison') {
+                renderComparisonView();
+            }
+        }
+
+        // Init
         function init() {
+            initTheme();
             showSkeleton();
             initIndustryFilter();
-
-            // Simulate loading
             setTimeout(() => {
                 applyFilters();
                 handleHashChange();
-            }, 500);
+            }, 400);
         }
 
         init();
